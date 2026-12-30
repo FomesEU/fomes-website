@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url><loc>https://www.fomes.eu/</loc></url>
 	<url><loc>https://www.fomes.eu/it/</loc></url>
+	<url><loc>https://www.fomes.eu/de/</loc></url>
+	<url><loc>https://www.fomes.eu/fr/</loc></url>
+	<url><loc>https://www.fomes.eu/es/</loc></url>
+	<url><loc>https://www.fomes.eu/nl/</loc></url>
 	<url><loc>https://www.fomes.eu/manual/</loc></url>
 	<url><loc>https://www.fomes.eu/manual/it/</loc></url>
 	<url><loc>https://www.fomes.eu/manual/de/</loc></url>
