@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ora="notte">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
 <script>(function(){if(new URLSearchParams(location.search).has('lang'))return;var i=false;try{i=!!document.referrer&&new URL(document.referrer).host===location.host}catch(e){}if(i)return;var L={"it":"/manual/it/","de":"/manual/de/","fr":"/manual/fr/","es":"/manual/es/","nl":"/manual/nl/"};var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var k=0;k<n.length;k++){var x=String(n[k]).slice(0,2).toLowerCase();if(x==='en')return;if(L[x]){location.replace(L[x]+location.search+location.hash);return}}})()</script>
 <link rel="icon" href="/wp-content/themes/fomes2/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/wp-content/themes/fomes2/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/wp-content/themes/fomes2/assets/img/apple-touch-icon.png">
-<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('fomes-eta')==='1')h.classList.add('eta-ok')}catch(e){}})(document.documentElement)</script>
+<script>(function(h){var k=h.classList,s=false;k.add('js');try{s=sessionStorage.getItem('fomes-eta')==='1'}catch(e){}if(!s)k.add('chiede');setTimeout(function(){if(!document.body.dataset.viva)k.add('senza')},20000)})(document.documentElement)</script>
+<link rel="preload" as="font" type="font/woff2" href="/wp-content/themes/fomes2/assets/fonts/NotoSansMono-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/wp-content/themes/fomes2/assets/fonts/NotoSansMono-700.woff2" crossorigin>
+<script>window.fetch&&(window.fomesPresto=(function(u){return{u:u,p:fetch(u).catch(function(){return null})}})("/wp-content/themes/fomes2/assets/vivo/dati/tuboh.fms?v=5aa59b4e"))</script>
 <title>Use &amp; maintenance · TU.BOH by FOMES</title>
 <meta name='robots' content='max-image-preview:large' />
 <meta name="description" content="TU.BOH — Windproof cigarette case">
@@ -20,8 +24,8 @@
 <link rel="alternate" hreflang="x-default" href="https://www.fomes.eu/manual/">
 
 
-<link rel='stylesheet' id='fomes2-css' href='/wp-content/themes/fomes2/assets/css/fomes2.css?ver=1798642019' media='all' />
-<link rel='stylesheet' id='fomes2-manuale-css' href='/wp-content/themes/fomes2/assets/css/fomes2-manuale.css?ver=1798640609' media='all' />
+<link rel='stylesheet' id='fomes2-vivo-css' href='/wp-content/themes/fomes2/assets/vivo/css/vivo.css?ver=1798883823' media='all' />
+<link rel='stylesheet' id='fomes2-vivo-pagine-css' href='/wp-content/themes/fomes2/assets/vivo/css/vivo-pagine.css?ver=1798819750' media='all' />
 <link rel="canonical" href="https://www.fomes.eu/manual/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FOMES">
@@ -29,22 +33,17 @@
 <meta property="og:title" content="Use &amp; maintenance · TU.BOH by FOMES">
 <meta property="og:description" content="TU.BOH — Windproof cigarette case">
 <meta property="og:url" content="https://www.fomes.eu/manual/">
-<meta property="og:image" content="https://www.fomes.eu/wp-content/themes/fomes2/assets/img/anteprima-tuboh.jpg">
+<meta property="og:image" content="https://www.fomes.eu/wp-content/themes/fomes2/assets/img/anteprima-manuale.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TU.BOH">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="blog wp-theme-fomes2 theme-fomes2 t2-interna t2-manuale">
+<body class="blog wp-theme-fomes2 theme-fomes2 t2-interna t2-manuale" data-quale="manuale">
 
-<div class="eta eta--schermo" id="eta" role="dialog" aria-labelledby="eta-domanda" tabindex="-1" data-nosnippet>
-	<div class="eta__testo">
-		<p class="eta__adulti">Adults only.</p>
-		<p class="eta__domanda" id="eta-domanda">Are you 18 or older?</p>
-		<p class="eta__chiuso" id="eta-chiuso" role="status" data-testo="This site is for adults only."></p>
-	</div>
-	<pre class="asc asc--titolo eta__numero" aria-hidden="true" style="--col:45" >                     ...
+<div id="eta" role="dialog" aria-modal="true" aria-labelledby="eta-domanda" tabindex="-1" data-nosnippet>
+	<pre class="eta__numero" aria-hidden="true">                     ...
    .*####*        +#######*.
 .+#######*       ###########.       ...
  ########*      :####   ####+       *##*
@@ -56,304 +55,57 @@
      *###*      ####+   +####       *##*
  .###########.  :###########:       .::.
  .###########.   .*#######*.
-                     ...</pre>	<div class="eta__risposte">
-				<button type="button" class="tasto tasto--misto eta__risposta eta__risposta--si" data-tasto data-eta="si"><canvas class="tasto__forma" aria-hidden="true"></canvas><span class="tasto__testo">YES</span></button>
-				<button type="button" class="tasto tasto--misto eta__risposta eta__risposta--no" data-tasto data-eta="no"><canvas class="tasto__forma" aria-hidden="true"></canvas><span class="tasto__testo">NO</span></button>
+                     ...</pre>
+	<div class="eta__testo">
+		<p class="eta__adulti">Adults only.</p>
+		<p class="eta__domanda" id="eta-domanda">Are you 18 or older?</p>
+		<p class="eta__chiuso" id="eta-chiuso" role="status" data-testo="This site is for adults only."></p>
+	</div>
+	<div class="eta__risposte">
+				<button type="button" class="tasto" data-eta="si"><span class="tasto__testo">YES</span></button>
+				<button type="button" class="tasto" data-eta="no"><span class="tasto__testo">NO</span></button>
 			</div>
 </div>
-<script>(function(d,h){var e=d.getElementById('eta'),k=h.classList;if(!e||k.contains('eta-ok'))return;k.add('eta-su');e.addEventListener('click',function(v){var b=v.target.closest&&v.target.closest('[data-eta]');if(!b||!k.contains('eta-su')||k.contains('eta-no'))return;var s=b.getAttribute('data-eta')==='si';if(s){try{sessionStorage.setItem('fomes-eta','1')}catch(x){}k.remove('eta-su');k.add('eta-ok')}else{var c=d.getElementById('eta-chiuso');k.add('eta-no');if(c){c.textContent=c.getAttribute('data-testo');e.setAttribute('aria-labelledby','eta-chiuso')}e.focus({preventScroll:true})}d.dispatchEvent(new CustomEvent('fomes-eta',{detail:{risposta:s?'si':'no',tastiera:v.detail===0}}))})})(document,document.documentElement)</script>
-
+<script>(function(d,h){var e=d.getElementById('eta'),k=h.classList;if(!e||!k.contains('chiede'))return;var n=e.querySelector('.eta__numero');setTimeout(function(){if(!n.dataset.segno)n.classList.add('vecchio')},3000);e.addEventListener('click',function(v){var b=v.target.closest&&v.target.closest('[data-eta]');if(!b||!k.contains('chiede')||e.classList.contains('no'))return;var s=b.getAttribute('data-eta')==='si';if(s){try{sessionStorage.setItem('fomes-eta','1')}catch(x){}k.remove('chiede')}else{var c=d.getElementById('eta-chiuso');e.classList.add('no');c.textContent=c.getAttribute('data-testo');e.setAttribute('aria-labelledby','eta-chiuso');e.focus({preventScroll:true})}d.dispatchEvent(new CustomEvent('fomes-eta',{detail:{risposta:s?'si':'no'}}))})})(document,document.documentElement)</script>
 
 <header class="testa">
-	<a class="testa__logo testa__logo--3d" href="/" aria-label="FOMES">
-					<img src="/wp-content/themes/fomes2/assets/logo3d/000.webp" alt="FOMES" width="140" height="23" data-n="120" data-base="/wp-content/themes/fomes2/assets/logo3d/">
-			</a>
-		<nav class="lingue" aria-label="Language">
-					<a href="/manual/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
-					<a href="/manual/it/" hreflang="it" lang="it" aria-label="Italiano">IT</a>
-					<a href="/manual/de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-					<a href="/manual/fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
-					<a href="/manual/es/" hreflang="es" lang="es" aria-label="Español">ES</a>
-					<a href="/manual/nl/" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a>
-			</nav>
-					<nav class="pagine" aria-label="Pages">
-					<a href="/manual/" aria-current="page">Use &amp; maintenance →</a>
-					<a href="/open/">How to open →</a>
-					<a href="/product/">Product info →</a>
-			</nav>
-			<a class="tasto tasto--misto testa__buy testa__buy--iscrizione" href="/#fine" data-buy data-tasto aria-label="Stay in contact"><canvas class="tasto__forma" aria-hidden="true"></canvas><span class="tasto__testo">STAY IN CONTACT</span></a>
-	</header>
+	<a class="testa__logo" href="/" aria-label="FOMES"><img src="/wp-content/themes/fomes2/assets/vivo/dati/logo3d.webp?v=5aa59b4e" alt="FOMES" width="140" height="23"></a>
+	<nav class="lingue" aria-label="Language">
+								<b lang="en" aria-current="page"><span class="nascosto">English</span><span aria-hidden="true">EN</span></b>
+											<a href="/manual/it/" hreflang="it" lang="it" aria-label="Italiano">IT</a>
+											<a href="/manual/de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+											<a href="/manual/fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+											<a href="/manual/es/" hreflang="es" lang="es" aria-label="Español">ES</a>
+											<a href="/manual/nl/" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a>
+						</nav>
+	<nav class="pagine pagine--su" aria-label="Pages"><a href="/manual/" class="qui-sei" aria-current="page">USE &amp; MAINTENANCE<span class="freccia" aria-hidden="true"> →</span></a><a href="/open/">HOW TO OPEN<span class="freccia" aria-hidden="true"> →</span></a><a href="/product/">PRODUCT INFO<span class="freccia" aria-hidden="true"> →</span></a></nav>
+	<button class="tasto" type="button"><span class="tasto__testo">STAY IN CONTACT</span></button>
+</header>
 
-<main id="top" class="man man--manuale">
-	<h1 class="nascosto">TU.BOH — Windproof cigarette case</h1>
-				<p class="nascosto">READ BEFORE USE. ADULTS ONLY.</p>
-	
-	
-		<div class="man__guida" style="--schermi: 9.9">
-		<div class="man__palco" aria-hidden="true">
-			<pre class="asc asc--bordi" aria-hidden="true" style="--col:226" > .++:     :+:     :+:          .:::     ...     ...       ..     ...        .  .......        ...                            .....        ...         ...      ..      ...       ...     .::     .:+.     ++.      ++:    .++:   
- .++.     :++      ::....:::::::::.     ...     ...       ..      ..           .....           ..           .....              ....        ..          ..      ..      ..        ..      .:.     .::     .::      .++.    .++.   
- .++.     ++:      :::::++++::::..      ..       .        .       .                            .         ..........              ..                     .      ..      ..        ..      .:.     .::     :::      .++.    :++.   
- :++     .++:     .:::......            ..                                                                                                                                       .       ::      ::.    .++:.    .:++     :++    
- ++:     :++.     :+:                   ...                                                                                                                                             ...     ::::    .+++::.::+++:     ++:    
-.++.    .++:     :++.                   ...                                                                                                                                             ..      :++:     :++::+++++:     .++.    
-:++.    :+:      +++            ..       ..                                                                                                                                             ..      :++.          .....      :++     
-++:     :+.     .++.      ..:::::::.     ...                                                                                                                                       .......       .                       :+:     
-++.    .+:      :+:     .:++:::.::::.     ..                                                                                                                                       ........                             .++.    .
-++     :+:     :++.     :++:.     .:.     ...                                                                                                                                            ....         ...              .:++.    :
-+:     +*+:. .:++.     :+:.        ::      ..                                                                                                                                             .::..    .::++++:::.........:+++:     +
-+.     :+++::+++:     .++.         .:.     ..                                                                                                                                              ..::::::::::++++++++++++++++++:     .+
-+.      ...::++:     .++:          .::     ...                                                                                                                                               .:::::..    ..::++++++++::..      :+
-+:                   :+:     ::     ::      ..                                                                                                                                                                                 .+
-++.                 :++.    :++:    .:.     ..                                                                                                                                     .....                                        :
-+++.               :++:     .++.    .:.     ..                                                                                                                                      ......                                      .
-.++++:....::.     :++:      .::.    .:.      ..                                                                                                                                         ....        .....               :++:     
- .:+++++++**+    .++:       .::     .:.      ...                                                                                                                                         .::.     ::+++++:....:++:.   .:++++:    
-   .::::+++*+    :++.       .::     .:.       ..                                                                                                                                  .       .:.    .+:::.:::::::+++++::::::::++.   
-          ..    :++.       ::+:     .::.                                                                                                                                         ..       .:.    :::.    .:::.....::::.    :+:   
-               .++:     .:::::.      .:.                                                                                                                                         ..      ...     ::.      .:.      .:.      :+.  
-               :++     .++::.         ...                                                                                                                                       ..       .:.     ::.      .:.      .::      .+:  
-...           .++.     ++:.            ..                                                                                                                                       ..      ..:.     ::.      :+:      :+:       :::.
-+++++:::..   .::.      :+.              ...                                                                                                                                     .       .:.      :+:     .++:      +++       ::::
-::+++++++++::::.       .:               ......                                                                                                                                  .       ...      :+:     :++.     .++:      .::..
-   ...::+++::::.       ...    ..:..    .    ....                                                                                                                                .       ...     .:::     :++.     :++.     .++.  
-             .::      .:::.:::::::::....        .                                                                                                                               ..      ...     .::.     :+:      ++:      +++   
-              :+:....:::::::::::...::::.                                                                                                                                        ..      ...     .::.     :+:      ++:     .++:   
-               +++++++:..           ..                                                                                                                                          ..      ...     .::.     :++.     :+.     :++.   
- ...           .++++:.                                                                                                                                                          ..      .:.     .::.     .++:     :+:     :+:    
-:*++:::++:       ..                        ..                                                                                                                                   .       .:.     .::.      :++:    :++:   .::     
-+*+::::++++.                              ....                                                                                                                                          ...      :::      .+**.   .+*+:..::.     
-:+:.   .:+++.              ........       ....                                                                                                                                           ..      .::.      :+:     .:::::::.     
- ::.     .++:          ..::+++::::::........                                                                                                                                            ...       :+:.                  .:+:     
- :+.      .++:    .:::+++++::::..::::::....                                                                                                                                         ........       :+:.                  .++.    
- .++.      .+::.:+++++++::.          ....                                                                                                                                          ..........       :++:.                 +++    
-  ++:       ::::::::::.                                                                                                                                                                   ..::.      :+++:::::::+::.      :++.   
-  :++:      .::.                                .                                                                                                                                          .:::.      .:++++++++++++:      ++:   
-   :++.     .+:                                .                                                                                                                                             :::.         .......:+++:     .++.  
-   .++:     .++.            ...:.....         ..                                                                                                                                              :::.                .:++.     ++:  
-    :++.     ++:        .::+++::::::::.     ...                                                                                                                                                :::                 .++:     .++. 
-    .++:     :++:    .:+++++::.......::..  ...                                                                                                                                    .......       ::.                 :++.     ++: 
-     :++.     :+++:::++++:..           ......                                                                                                                                   ..........       ::....:::..         ++:     :++.
-     .++:      :++++++:..                ..                                                                                                                                             ...      .::::++++++++:      :++.    .++:
-      :++:       .::..                   ..                                                                                                                                              .:.     .......:::+++++.     ++:     :++
-.      :++:                     .:.      ..                                                                                                                                              .:.     ::.        .:++:     :++     .++
-:       :++:                 ..:++:     ...                                                                                                                                              ...    .::           :++:    .++.     ++
-+:       :++:            ..::::::::     ...                                                                                                                                              ..     .+:            :++     :+:     :+
-++:       :++:.      ..:+++++::..      ...                                                                                                                                         ...  ...     .::.           .++.    :++.     :
-:++:.      .+++:...::+++++:..         ...                                                                                                                                        ...... ...      ::.   ..       :+.    .++.      
- :+++.      .+++++++++::.             ..                                                                                                                                        ....     ...     .::..:+++.     :+:     ++:      
-  .+++:      .+++++:..               ...                                                                                                                                                  ..      .:...:+++:    :+:     :+:      
-   .:++:       ...                 ..:.      ..                                                                                                                                           .:.     :.    .:++:..:++:     .::.     
-     :++:.                   ....:::::      ..                                                                                                                                            .:.    .:.      .+++++++.     .::::..  
-      .+++:              ..:::::::::.      ..                                                                                                                                            ..:.    .::        .::::.      :::::++:.
-:      .+++.         ..::+++:::...         ..                                                                                                                                         ....::     .::                   .::. .:+++
-+.      :++:      ::++++++:..              ..                                                                                                                                     .........      .::.                  :+.    .:+
-++      .++.    .+++++::.                  ...                                                                                                                                  ......            :::...              :+:      .+
-++.     :++     :++:.                       ..                                                                                                                                                    .:::+++:       ..::::::       :
-++.     :+:     ++:.             ......      ..                                                                                                                                                       .+++:.  .:+++++::::.      :
-++     .++.    .++.          .:::::::::.      ..                                                                                                                                               ..       :::::::++++:.  .::      :
-+:     +++.    .++.       .::+:::.......       ..                                                                                                                                       ...:::::..       .::::....      :+:     :
-+:    .**+     :++      .+++::.       ...       .                                                                                                                                    ...........:.        .::.          .++.    :
-+:    .**:    .++:     .++::.          ...      .                                                                                                                                  ......      ..:.        ::.          .++:    :
-+:     ..     :++.    .++:.             ..                                                                                                                                        ...           .:::       ++.          :++:    +
-++:          .++:     :++.        .     ...                                                                                                                                                      .:+:      :++.       .:+++     :
-+++:         :++.    .++:       .:+.     ..                                                                                                                                                       :++.     .++:.   .:++++:.      
- :+++:      :++:     :++.      .:++:     ..                                                                                                                                             .:..      .:+:.     .:+++:+++++:.        
-  .:+++:   :++:     .++:      .:::.      ...                                                                                                                                            .:::.      .:+:       :+++++:.           
-    .:++:::::.      :+:      :::.        ...                                                                                                                                     ..     .:::.       .:+:       .:::.             
-       .::::.      :++.     :+:.        ...                                                                                                                                      ..       ..::.      .++:.                .::+:. 
-.        :::      .++:     .++:        ...                                                                                                                                       ...        .::.      .+++:             .:++++++:
-+.       :+:      +++      :+:       ....                                                                                                                                         ..         :::.      .:++:.         ::+++::::++
-++:      :++     .++:     .++.      .::.                                                                                                                                          ...         :::.       .+++:      :+++:.     .:
-:++:     :++     :++.     :+:      .::.       ...                                                                                                                                  ....        :::.       .:++.    .+++.         
- :++     :++     :++      :+:     .::.       ..                                                                                                                                     ....        .:::       :++.    :++.          
- .++.    :++     :+:     .++.     .:.       ..                                                                                                                                       .....       .:+:      .++.    :+:      .    
-  ++.    :++     :+:     .+:      ::.      ...                                                                                                                                         ....       .:+.     .++.    :+:    .+*+   
-  ++:    .++     :+:     :+:     .::.      ..                                                                                                                                           ..:.       :+:     :++     ++:    .**+   
-  ++:    .++     :+:    .+++.    .::      ...                                                                                                                                            ..:.      :+:     :++     ++:    .+++   
-  ++:    .++.    :+:    .+*+     .::      ..                                                                                                                                     ..       .::      :+:     ++:     ++:     ++:   
-  ++:    .++.    :++     :+.     .:.     ...      ...   ...       ..      ..                         ...              ....             ..         ...                     .      ...      .::     .:+.    .++:     ++:     :+:   
-  ++:     ++:    .++.            .:.     ..      ...     ...      ..      ..            ......                          ......          ...        ...         .        ...       ..      .:.     .+:     :++.     ++:     ++:   
-  ++:     ++:     ++.           .::.     ..      ..      ...     ...       .       ...      .....                         ......         ....       ....       ..      ...       ...      .:.     :+:     :++      ++:     ++:</pre>			<pre class="asc asc--bordi-tel" aria-hidden="true" style="--col:109" >.      ......       ............       ...      ...     ...       ...      ...      ..       ..        .+++:
-      ::.   ...            ......       ..       ..     ...       ...      ..      ...      ...      .+++:. 
-    :++:     ...                ..      ..       ..      ..       ..      ...      ..       ..      :++:.   
-  .+++:      ...                 .      ..       ..       .              ...       .       ...     .:+:     
-:+++:.       ..                  ..      .       .                        ..      .        .       :+:      
-++:         ..       ..           .                                             ...       .       .:+.     .
-+:         ...                                                                  ..               .:::      :
-:.       .::.                                                                                   .:::       :
-::.....:::::                                                                                    .:.       ::
-..:++++:::.                                                                                    .:.      :++:
-    ..                                                                                        ...     .+++. 
-                                                                                             ..:.     +++.  
-                                                                                             .::     .+:.   
-    ..::::::.                                                                                        ::.    
- .+++++::...:.                                                                                       ::.    
-:+++:.      ..                                                                                     .::::...:
-+:.          .                                                                              ...   .:...::+++
-             .                                                                               ......      .:.
-            ...                                                                                 ...         
-    ..:::::...                                                                                   :.         
- .:+++++:::.                                                                                     .:.        
-++++:..                                                                                           :::.::++++
-::.                                                                                        ..      ::..::+++
-                                                                                            .      ..       
-       ....                                                                                 .     .:.       
-    .:++::::....                                                                            .     :+:       
-   .:::.......                                                                              .     .++::.....
-+:::.                                                                                       .       .::+++++
-.:::.                                                                                                   ....
-  .::                                                                                                       
-   :++..      ..                                                                              .....         
-    :+++::::....                                                                               .:::::::.    
-      .......                                                                                     ..::++++: 
-                                                                                                      ..:+++
-:                                                                                                        .:+
-::....                                                                                        ...          :
-::::+++::..  ....                                                                           .....:::.       
-:.   .::::::....                                                                            ..    .:+:     .
-:         ..                                                                               .       .:+     :
-:                                                                                                  .::    .+
-+:                                                                                                 .::    :*
-+++::::.                                                                                          .:+:     +
- .::++++::.  ....                                                                               .:::.       
-      ...:....                                                                                ..:..         
-           ..                                                                                ...            
-..          .                                                                               ...       .:+++:
-+++:.       ..                                                                             ..       .:++++++
-.::+++.     ...                                                                                    :++:.    
-    :++.    ....                                                                                 .:+:.      
-     .++.                                                                                       .:::        
-     .++.                                                                                      .::.      .. 
-     :+:                                                                                       .:.     .+**+
-:. .::.      ...                                                                              .:.      :+:::
- :+++.     ....                                                                               ...     :+.   
- .+*+     .:.                                                                                 ..     .+:    
-  ..     .:.                                                                                  ..     .++.   
-        .::                                                                                   ..      :+:.  
-       :::.                                                                                   ...      :++:.
-:     :+:.      .                                                                               .:.     .:++
-+     ++:      .                                                                                 ::.      :+
-+    .+:.     ..                                                                                 .:.      :+
-.    :+:     ...                                                                                 ...      :+
-     ++.     ...                                                                                ..:::.   ::.
-    .++.      ..                                                                           .........::::::: 
-     ++.      .                                                                                       ..::: 
-     :+:.                                                                                                :+:
-:     :+::.....                                                                                          .++
-+.     .:::.                                                                                   .....      :+
-++                                                                                         ......::++.     :
-++:                                                                                                .:+.    .
-.::.                                                                                                .++.    
- .:::::::::..                                                                                        :+:    
- .::...........                                                                               .:.    :+:    
-.+:           ..                                                                             ..:.    :+:    
-:+:                                                                                          ...     :+.    
-++.    ...                                                                                          .+:     
-++.    +++.                                                                                         :+:     
-++.    :+:.                                                                                         :+:     
-:+:     .::.                                                                                 ..     :+:     
-.++.      ...                                                                                ..     :+:     
- ++:      ...  ..                                                                            ...    .++.    
- :++      ..                                                                                 ...     :+:    
- :++      :.                                                                                 ...     .++.   
- .+:      ..                                                                                  ..      :+:   
- .+:      ..                                                                                  .:.     :+:   
- .++:.   ......                                                                               .:.     :+:   
-  :+++::::.  ....                                                                                    :++.   
-    .:::.                                                                                          .:+:.    
-                                                                                                 .:::.      
-.                                                                                               .::.      ::
-++:.      ....                                                                                ....       +*+
-::+++:. .:::....                                                                            ....         :::
-   :::::..    ...                                                                                           
-     .::.       .                                                                                 :++::..   
-      .:.                                                                                         .++::::.  
-       ::.                                                                                             .:++:
-+.     :+:.                                                                                ....          :++
-++.     :::.                                                                                 .....        .+
-:++.     .::.                                                                                  ..:::.       
- :++      .:.                                                                                    .::+:.     
- .++:      ...                                                                                     .:++.    
-  :++.      ..                                                                                       :++.   
-  .++:      ..                                                                              ...       :++   
-   :++.     ...                                                                              ....     .++:  
-    .+:.  ..:.                                                                                ..:.     :++. 
-      ::.....                                                                                  .::.     :++.
-.     .::.                                                                                      .::.    .+++
-+     .::                                                                                        ::.     .++
-+:    .+:                                                                                        .:.      .+
-+:    .+:     ..                                                                                  ..       :
-::    .+:    ....                                                                               .....      .
-:.     ::     ..                                                                            .......::+::.  .
-++     ::.                                                                                          .:++::::
-*+     .:.                                                                                               .:+
-..     .::..                                                                                               .
-     .::.......                                                                                             
-    :+:.     ..                                                                             ......::++::.   
-   .++:       .                                                                               .......::+++. 
-   .++.       ..                                                                               ..      .:++ 
-    ++.       ..                                                                               ..       .++.
-    .::       .                                                                               .::.      .++ 
-     ::..   ...                                                                               .:::      :+: 
-    .::::::....                                                                                ...     :++. 
-   .+:.                                                                                               :++.  
-  :++.                                                                                              .:++.   
- :++.                                                                                       .......::++.    
-:++.                                                                                         ...:::::.      
-++.     .:::..                                                                                             .
-+.     :::......                                                                                           :
-:     .::.      .                                                                                     ....::
-:     .+:                                                                                         .::+++::::
-:.     ::.                                                                                  ....::::::..   :
-++:    .::.                                                                                    ....         
-.++.    .:::..                                     ..                                                       
- ++:       .....        .                  .       ...                 .          ..                  .:    
- :+:           ...       .........          ..        .                ...               ...        .+**:   
- :+.    ..      ...              .....       ..             .....        ..                ...   ..:+++:    
-.++    :++.      ...                ...       ..                ...       ...        .        ...:::..      
-++.    .::.       ...                ...      ...        .       ...       ...      ..        ...          .
-+:      ...        ....               ...      ...      ..        ...       ..      ..        ..         .:+</pre>			<div class="stelle" data-stelle="70"></div>
-						<div class="man__scena">
-				<pre class="asc man__numero"></pre>
-				<div class="man__disegno"></div>
-				<div class="t man__testo"></div>
-				<span class="man__etichetta">[ Use &amp; maintenance ]</span>
-			</div>
-		</div>
-	</div>
-	<nav class="man__indice" aria-label="Steps">
-					<a href="#passo-01" data-passo="0">01</a>
-					<a href="#passo-02" data-passo="1">02</a>
-					<a href="#passo-03" data-passo="2">03</a>
-					<a href="#passo-04" data-passo="3">04</a>
-					<a href="#passo-05" data-passo="4">05</a>
-					<a href="#passo-06" data-passo="5">06</a>
-					<a href="#passo-07" data-passo="6">07</a>
-					<a href="#passo-08" data-passo="7">08</a>
-							<a href="#cura">Care</a>
-			</nav>
+<canvas id="palco" role="img" aria-label="TU.BOH, windproof cigarette case, in three dimensions: drag to turn it"></canvas>
 
-		<ol class="nascosto man__passi">
-					<li id="passo-01" tabindex="-1">Use 01: TU.BOH arrives assembled: a borosilicate glass tube between two shells, the mouthpiece and the bottom shell, with the TPU soft cap and four O-rings already fitted.</li>
-					<li id="passo-02" tabindex="-1">Use 02: Slide off the soft cap. The hole is for hooking the soft cap alone, so you don&#039;t lose it while you use TU.BOH.</li>
-					<li id="passo-03" tabindex="-1">Use 03: Slide the mouthpiece off the glass tube.</li>
-					<li id="passo-04" tabindex="-1">Use 04: Insert the cigarette into the mouthpiece until it stops.</li>
-					<li id="passo-05" tabindex="-1">Use 05: Light the cigarette outside the tube, then slide the mouthpiece back into the glass tube. The O-rings make it smooth to slide and tight to close.</li>
-					<li id="passo-06" tabindex="-1">Airflow control 06: To adjust the airflow, slide the shells apart: the vents open, a little or all the way. Always open the vents at both ends.</li>
-					<li id="passo-07" tabindex="-1">Airflow control 07: Slide the shells together. The glass tube covers the vents and no air passes. DO NOT CLOSE OR PUT AWAY TU.BOH WITH A LIT CIGARETTE INSIDE. Always extinguish it fully, outside TU.BOH.</li>
-					<li id="passo-08" tabindex="-1">Use 08: Before the ember reaches the mouthpiece, slide it off, remove the cigarette and extinguish it outside TU.BOH. After each use, empty the ash out of the tube. Slide the soft cap back on: it seals the case.</li>
+<main id="top">
+<div id="fermo" class="fermo fermo--manuale">
+	<h1>TU.BOH — Windproof cigarette case</h1>
+	<p>READ BEFORE USE. ADULTS ONLY.</p>	<ol class="fermo__passi">
+				<li><p>TU.BOH arrives assembled: a borosilicate glass tube between two shells, the mouthpiece and the bottom shell, with the TPU soft cap and four O‑rings already fitted.</p></li>
+				<li><p>Slide off the soft cap. The hole is for hooking the soft cap alone, so you don&#039;t lose it while you use TU.BOH.</p></li>
+				<li><p>Slide the mouthpiece off the glass tube.</p></li>
+				<li><p>Insert the cigarette into the mouthpiece until it stops.</p></li>
+				<li><p>Light the cigarette outside the tube, then slide the mouthpiece back into the glass tube. The O‑rings make it smooth to slide and tight to close.</p></li>
+				<li><p>To adjust the airflow, slide the shells apart: the vents open, a little or all the way. Always open the vents at both ends.</p></li>
+				<li><p>Slide the shells together. The glass tube covers the vents and no air passes.</p><p>DO NOT CLOSE OR PUT AWAY TU.BOH WITH A LIT CIGARETTE INSIDE. Always extinguish it fully, outside TU.BOH.</p></li>
+				<li><p>Before the ember reaches the mouthpiece, slide it off, remove the cigarette and extinguish it outside TU.BOH.</p><p>After each use, empty the ash out of the tube.</p><p>Slide the soft cap back on: it seals the case.</p></li>
 			</ol>
-	<noscript><style>.man__guida, .man__indice { display: none; } .man ol.man__passi { position: static; width: auto; height: auto; margin: 0; padding: 18vh var(--pad) 0 calc(var(--pad) + 2em); overflow: visible; clip: auto; clip-path: none; white-space: normal; text-transform: uppercase; letter-spacing: .04em; } .man__passi li + li { margin-top: .9em; }</style></noscript>
+	</div>
 
-		<div class="scorri" aria-hidden="true">[ <span data-scorri>Scroll</span> ↓ ]</div>
+<div id="corsa"></div>
 
-		<div class="man__fine">
-	<div class="man__dopo">
-					<section id="cura"><h2>Care</h2>
-				<p>Check the glass tube before each use. Stop if it is cracked or chipped — the shells can hide the damage.</p><p>Slide off the shells and clean the parts separately, by hand with lukewarm water or in the dishwasher, up to 60 °C. Do not use alcohol or solvents. Let them dry before closing.</p><p>No sudden temperature changes: never move the glass tube from hot water to cold.</p><p>Do not squeeze the shells: they absorb impact, not compression.</p><p>Leave the <span class="nb">O-rings</span> in place.</p>			</section>
-			<section><h2>Warnings</h2>
-				<h3>WARNINGS FOR USE WITH A LIT CIGARETTE</h3>
+<article id="lettura">
+	<section id="cura"><h2>Care</h2>
+		<p>Check the glass tube before each use. Stop if it is cracked or chipped — the shells can hide the damage.</p><p>Slide off the shells and clean the parts separately, by hand with lukewarm water or in the dishwasher, up to 60 °C. Do not use alcohol or solvents. Let them dry before closing.</p><p>No sudden temperature changes: never move the glass tube from hot water to cold.</p><p>Do not squeeze the shells: they absorb impact, not compression.</p><p>Leave the <span class="nb">O-rings</span> in place.</p>	</section>
+	<section><h2>Warnings</h2>
+		<h3>WARNINGS FOR USE WITH A LIT CIGARETTE</h3>
 <p><b>THE GLASS TUBE AND THE BOTTOM SHELL CAN GET HOT.</b> Hold TU.BOH by the mouthpiece during use.</p>
 <p><b>DO NOT CLOSE OR PUT AWAY TU.BOH WITH A LIT CIGARETTE INSIDE.</b> Always extinguish it fully, outside TU.BOH.</p>
 <p><b>KEEP AWAY FROM FLAMMABLE MATERIALS.</b> Ash and embers can fall out of the vents.</p>
@@ -365,259 +117,34 @@
 <p><b>CHECK BEFORE USE.</b> Stop immediately if the glass is cracked or chipped — the shells can hide the damage.</p>
 <p><b>DO NOT HANG TU.BOH BY THE SOFT CAP.</b> The hole is for hooking the soft cap alone, so you don&#039;t lose it.</p>
 <p><b>KEEP OUT OF REACH OF CHILDREN.</b></p>
-			</section>
-			<section><h2>Materials</h2><p>borosilicate glass · PA12 · TPU · nitrile (NBR) <span class="nb">O-rings</span></p>
-				<h2>Disposal</h2><p>Leaflet (paper): paper recycling. Borosilicate glass: not for the glass bin; general waste or as required locally. Plastic and rubber parts: general waste.</p>
-				<h2>Manufacturer</h2>
-								<p>FOMES S.R.L.<br><span lang="it">Sede legale:</span> Via Borgo Santa Maria 38<br>60038 San Paolo di Jesi (AN) — Italy<br>Customer care · complaints → <a href="mailto:support@fomes.eu">support@fomes.eu</a><br>fomes.eu<br>Made in Italy</p>
-			</section>
-			</div>
-	</div>
-	<script type="application/json" id="man-dati">{"pagina":"manuale","lingua":"en","film":{"pc":"/wp-content/themes/fomes2/assets/manuale/film-pc.json?v=1792696733","tel":"/wp-content/themes/fomes2/assets/manuale/film-tel.json?v=1792696750"},"titolo":"TU.BOH — Windproof cigarette case","formula":"READ BEFORE USE. ADULTS ONLY.","passi":[{"k":"01","etichetta":"Use","righe":["TU.BOH arrives assembled: a borosilicate glass tube between two shells, the mouthpiece and the bottom shell, with the TPU soft cap and four O‑rings already fitted."]},{"k":"02","etichetta":"Use","righe":["Slide off the soft cap. The hole is for hooking the soft cap alone, so you don't lose it while you use TU.BOH."]},{"k":"03","etichetta":"Use","righe":["Slide the mouthpiece off the glass tube."]},{"k":"04","etichetta":"Use","righe":["Insert the cigarette into the mouthpiece until it stops."]},{"k":"05","etichetta":"Use","righe":["Light the cigarette outside the tube, then slide the mouthpiece back into the glass tube. The O‑rings make it smooth to slide and tight to close."]},{"k":"06","etichetta":"Airflow control","righe":["To adjust the airflow, slide the shells apart: the vents open, a little or all the way. Always open the vents at both ends."]},{"k":"07","etichetta":"Airflow control","righe":["Slide the shells together. The glass tube covers the vents and no air passes.","DO NOT CLOSE OR PUT AWAY TU.BOH WITH A LIT CIGARETTE INSIDE. Always extinguish it fully, outside TU.BOH."]},{"k":"08","etichetta":"Use","righe":["Before the ember reaches the mouthpiece, slide it off, remove the cigarette and extinguish it outside TU.BOH.","After each use, empty the ash out of the tube.","Slide the soft cap back on: it seals the case."]}],"segmenti":[0.5,1.2,1.2,1.2,1.2,1.2,1.2,1.2],"lingue":{"en":"/manual/","it":"/manual/it/","de":"/manual/de/","fr":"/manual/fr/","es":"/manual/es/","nl":"/manual/nl/"}}</script>
+	</section>
+	<section><h2>Materials</h2><p>borosilicate glass · PA12 · TPU · nitrile (NBR) <span class="nb">O-rings</span></p>
+		<h2>Disposal</h2><p>Leaflet (paper): paper recycling. Borosilicate glass: not for the glass bin; general waste or as required locally. Plastic and rubber parts: general waste.</p>
+		<h2>Manufacturer</h2>
+		<p>FOMES S.R.L.<br><span lang="it">Sede legale:</span> Via Borgo Santa Maria 38<br>60038 San Paolo di Jesi (AN) — Italy<br>Customer care · complaints → <a href="mailto:support@fomes.eu">support@fomes.eu</a><br>fomes.eu<br>Made in Italy</p>
+	</section>
+</article>
 </main>
-<footer class="piede" id="contact">
-	<div class="piede__grafica">
-				<pre class="asc asc--fondo" aria-hidden="true" style="--col:406" > .      ..,. ..             ..      .&#039;.     ..     .            .  .  .                        ,                                                                                           ,                                                                     ....                          .                     , .                  ...                     ..  .  .,              .           .....         ,
-  .     .. ....,.       ...  .      ..&#039;,    .      .            .   . ..  .....                 ,                                                                                          ,                                                             .......,   ......                     .                     ,  .               .                         ..  .    ,.    .        .       ..      .        ,
-  .      , ,    .,   ..      ..,,,,.   ,.  .       .             .   ..,..     . ..             ,..                                                                                        ,.                ..    .      .     ..                      .     ......      ..               .    .                    &#039;....,.            .                        ..   .     ,.    .       .      .                 ,
-    .....&#039;.. ... ,...     ...,,  . ....,&#039;.&#039;       .,.......      .   .&#039;.            .       ....    ...                                                              ....                  ,                  .   .        .    ,                      .     . .            ...............,     .   ... .       ....&#039;      .           .                        ..   .       ,..  .      .    .                   ,
-        .. .    ..&#039;,   .... .  .      ,&#039; . ,,&#039;,.. .    .    .     .  ,.,             .  ....   .       ....                                                       ..      .......          ,.                 .  .   .     .    ,                      .    ,.,.   ....,..              . .,.    .      ........,     ,      .          .                        .,..            ,&#039;....   .....                    ,
-       . ...      ,,,..    .  .       ,&#039;.   . ,,, .     .   .    .  ., .,..          ..  .,,,...            .                                                  ..         .      .....      ,                 .  .   .     .    ,                       .  .,.. ,.      ....                ..   .          . .        ,.     .         .           .......     ..              .  .,. .,..                        ,
-  .... . ,....    ..  .   . ..       ..,...     &#039;&#039;&#039;.    .    .    .., . .  .         ....     ..,.            ...                                            .           ..            ...  ,                 .  . ..,.....,.. .                        . . ,. .  .       ...        .....  .    .           ,          .,.   ..        .          .        .  .         ..    .   ..,,. .                         ,.
-       .  ,.,.,....,,. ..,..      .... &#039;  ..    ,.,.,,,,,..,. .  .`...  .   .        .       ..  ,               .                               .,,...,,,,,,..         .                  .,                 ...,.   .    .   .                        . ... .    .       .,             ..  .. .           .            ,    .         .       .           ,             .  .  ..   ,  .                          ,
-      .....&#039;,...........,  ,    ..   ,.,    ....,.&#039;. ...,   ...&#039;,,.,,   .    .            ..      ,               .           ....     ......,,,,      ,       ,..     .                    ,               ..&#039;..      ..  .   .                         . . ..    .      .  .               .. .,          .              ,    .       .     ...           .               .....      , .               .         ,.
-      .   . ,&#039;.,&#039;...,.  .   ,   .    . ,       . . &#039;... ,.,..... .  .&#039;. .    .          ..        .,               .              .....  ...,..        ,         .,,   .                    ,             .,,,           ...   .                         ..   .     .   ..    ..               ..,.         .              ,    .       .                  .                 ,.        ,.                 .       &#039;.
-     .   .    &#039;. .   ,..... ...,....,...&#039;,.. ....  ..  .,  ..   ,     ,&#039; ,....&#039;     ...            .,.              .              ..,,,,...,          ,           .,   ..       .         ,          ...,, .              ,. .                          ...........,...        ..               ...       .              ,     ..     .                   .                .,..       &#039;.                ..      .
-    .   .    . ,  .  . .   ... ,    .    .,.. ..   ,.,.,.....,..,.  .  .`.     ,,,..                 ,,              .         .....        .         .,            .,    ..     ,.    .   ,      ....  .  .                ...                      ....,.    .    ,             .              .  .   ..              .,       .     .                  .                 ,   .      ,                 .
-    .  .    ..  ,  ....     .,, ..  .     ,,,&#039;,,.,,&#039;,&#039;.&#039;,.,....,,&#039;,,... ,.,     .  .          ,        ,,.            .           .         .        .  ,            .,     ..   ...  .    ,    .,.     .  .                ., .                         .      .  . .            .             ..  .  .                ,        .     .      .,...      .                .,     .      ,..           ...
-     .           &#039;  .,       ...,..,.,,,,&#039;&#039;,,  .,. ,.&#039;.,    .,,,..&#039;,...,,....   .   .        ..           .,..,........       .. .          .         .,              .,.      .. .. .     , .,.        . . .                ., .                        .     ...   .             ..         ..     .. ..........               .      . ....      ....... ........ .,,,,.      .       ..,,,.     .
-  ...            ..  .        ....,,.  .,. .,.,..,,.,,,.,,......,,,,,&#039;&#039;&#039;,,,.,.  ..  .   .   .,                    .   ,,.      ,             ..        &#039;                .,,..... ..,      .&#039;.          . .   .                 , ..                       . ...  .   .               ...     .       . .          ..     ,.,    ...,,.,,,`,.....       .           .,            .      .     .,.  .
- .                ,   .       .   ..,,,&#039;.&#039;,,&#039;,,..   .,    ,.    ,,&#039;,,..    .......,,,..   ,,,,                   .      .,,   .,              .       ...               ..       ..,     ,,&#039;..      . ...     .... ..  .........,,...,.,...................,,...,,,,.,                  .... .      .             .,.....   ,, .     ..,,,       .   ..          ..               .    .        ,,.
-                   ,  ....    .  . .,..``&#039;,,.   ...  .      ,,,,. ..   ....   .,,,.  .,... ,,           .        .       ..&#039;,,.              .,,      , .             ..         .. ....,  . ......,...     ...   .   .                .                  .       ..&#039;..            ,&#039;       ,.     .             ,. .         &#039;,  ...,  &#039;.........,.......     ..                 .    .         ,.
-                    ,     .   ....,.  ,&#039;.. . .,.     .      ,,&#039;   ..,...........&#039;   ,. .. ,.          ... .      .        &#039;,,           .....  .,,    ,  .          .           .,,....       .  .         .                          .                        ..    ,,.         .,,.       .      .            ,.   .         ..,   ,. ,         ,          ..                    .   .        . ,
-                    .,.    .,,,..   .,&#039;... .   ......,..,,,,.  &#039;..          ...,,,.,    .,....          ....     .       &#039;  .,        ,.          ,. ,   .         .           ., ,    ...    ..                                       .                               ....    ,,,,         .      .           ,,      ...    .   ..,   ,         .         .                      .. .         . &#039;
-                      ,.. .. &#039;&#039;.. ..., .. ..   .,.   ,,,,.   .. ,.       .,..  .  ,.  .. .               . ...   .      ,    ,.     .,              ,&#039;.,.         .           .,  ..      ....,                                         .                                 .,..&#039;,.           .     .          .,.           .  .  .  .  ,           .       .        .......          .,     .....   .
-                       , .&#039;.,&#039;`,,&#039;,&#039;&#039;,&#039;,&#039;,,..,  .,..`,....,,.... ...  ,,.  .   .   ...   .           ....,    ....     ,   .  ......                 ,  .        .            ,     .,.       .                                          ..                               .. .               .   .        ....              ...  . .  .            .      .        .      .           ..... ....    .
-                ..     ...&#039;,&#039;&#039;&#039;&#039;&#039;&#039;&#039;,,....&#039;,,  .,.,.,    .........,..,,.   .    ,     ..........         ...     ......,,..   ..                       &#039;. .      ..           ,          ......                                             .                   ...........   .               .  .       ,,                   ....  ..      ,,      .      .       .        .          ,..  .        .
-              ..       .&#039;&#039;&#039;. &#039;`,,,.,&#039;,,,,.,..,.  .&#039;  ,..          ..     .    ..                          ,    .    ,,         .                      .,..,.  ...            ,                                                             .       ...,,,,,,..               .               ...       ,                      .,..          `.............        .         ...     .,  . .        .
-          ...,...........&#039;, ,&#039;      ,    .,.,,&#039;. ,....      .  ..........    ..                           .    .    ,           ..                      ,  .,..               ,                                                             .    .,..      .,        .       .              ,.        ..               .......,,            ,,.                  .             ....,..  .,        .
-    ......   .         ,. &#039;.,       ..     ,..,,,&#039;. ..  ...   .       .,..  ..                           .    .     ,            .                       ,   ,,.  .           ,,        ......,                                             .,......         .......  .,     .            ,,          ,           ....       . ,          .,   ,...              .                . .   ..       .
-             .       .,.,  &#039;,        ,    .,   ..&#039;,,&#039;..,                  ...                    .     .. . ..,    ,.       ...  .                       ,   . ,. .            .,.    ,,      .&#039;                                          ..,...                        ,.    .  ,...    .            &#039;.         .           . .          ,     ...,,..         .                 ,.   ,.     ..
-              .     . . ,.,,,,       ,  .  ..    &#039;,..,.  .                 . ...               .. .   .  ,... ,,, ,,.  .,...  ,&#039;...                      ,  .  ..,.,              ....      .,.                                     ......   .,                          .,. ..,,.   .  .             , .,...  .             . .         ,         ,, . ....   .       ..         ,....     ..
-               ..   . . ,..&#039;  .,     ,.   .  . ., ..  &#039;.   .....   ........ .                 ........ .,     . ,,&#039;,,..       . .  .....,                &#039; .....  ..,.                     ,.                                      .,       . ..                            .     .     .            .&#039;..&#039;........           .  .        ,          .,.,.....,,....,,,.. ...      . ,      .
-                  .,   , ,      ,   .&#039;  .. ...,.   .   ,........,,...........                     ..,  ,       ,,,&#039;..      ...  .        ,              &#039; ..        .....                 ,                                      ..,      ....   ..                                .,&#039;.....       .,,. ...,       ........,. .   .       ,         ,   . .,.,     .     ......     .,   ..
-     .         ....    , ..     ..   ,  ...   ... . .   &#039;               ...  ..           ....      ,..       ,,,,   .   .     .          ,           ., ,.         .  ...                ,                                     ,.       ..         .                             ,, .     ,..   ,,....   ,...            . ...   ....   ,        . .  ..  . ,,...           ..,..., ,..
-       ..   ..   .     . , ..    &#039;,   ,..    .  . ,. .   ,             .   .  ...        .          ..,    ,,,..,  ....,.......           ..         ,,  ,          .   . .               ..                                  .,        ,            .                           .   .        ,,.  .      ..   .           .  ,.       .,,      .. ..., ...,...,,.              ,....
-,        ........       ,.  ,.   .&#039;.,,,,    .    . ,.   ,.           .      .  ....      .         .  . ,.,,.  ....        ..             &#039;        .,,  ..           .  .  .               ,                                 ,,        .                                      ..     ........     .       .,    .           . .  .      , ......       ..   .    .&#039;            ..    .
-.,.    ..      .        , .  .. .,,,...,, .      . .,  .,           .   .....,   .  .   .          . .,&#039;,..  ..   ,..  ....               ,        , ... .          .  .   .               ,                               .,.          .                                          ,.,           .        ...   .            ..   .    ,.                .........,&#039;,        ..  .   .
-  ..,,.        .        ,. . ..  . , ,..,`        ..&#039;.,.           .  .       ... ..... .   ......,..,,,      .   .  ..                  ,,.    ...&#039;.,,..,.....   .,.. .   .                ,                             ..           .                                        ...&#039; .         .        .. . .  .             ..      ..                         . ..&#039;,,.....    .  ..
-           ... .        ...  . .,...&#039;,  . &#039;&#039;.     ,,&#039;             ...            .    .,,,,..  ....,&#039;..,.    .   .   .                   ,  ....    &#039;  . .     ....   &#039;...,   ..            .,                           .,           .                                     .,,   , .        .        ..   .,,   .             ..    .,                                .. ,,     .  .
-              .,.     .. .. ...      ,,..  .,,, ,,  &#039;..............                 .. .,          &#039;. .,  ..     .  .                    ,      ....&#039;  ...   ...       .    ..               .,                         .,.          .                                            ..         .       .   ..  ,    .             .    ,                                   .  ,,     ,.                ..
-               . .   .  ..,,.         , ,   ,,,`,..,..,,.,,....                 ...    .,.        ,&#039;., .        .   .                    ,        ..........           .                       ,.                      .,  .       .                                               ,.       .      .. ..     .,    .             .  ,.                                    ....,  .,,..,.......    ...
-             ...,...,,,,. ,&#039;,.         .,,,. .    .......  .,..........    .....        ,.  .    ,,. ,. .      .  .                     ,           .      .           .                        ,.                    .,.....      .                                                ,..   ..    .... .     .. ...   .             ..,                                        .&#039;.  ..   .... ...,..
-           ..   . ,&#039;       , .&#039;,...,.. .,&#039;.   .         ...            ....               .  .,,,.. ... ..    ....                     ..           .                  .                         ,,                   .      ......                                          &#039;        .,.   ....  ..,......    .  .  .            .&#039;.                                         .,   ..             ..
-         ..       .        ....,,.    .   ,    .           .              .                 .. .    . .   .....                        ,.                               .                         .,                                                                         .         ,        ..            ..    ..,.        . ....                                         .    ..              .</pre>						<div class="piede__perno">
-									<a class="piede__simbolo" href="/" aria-label="FOMES">
-											<pre class="asc asc--simbolo" aria-hidden="true" style="--col:57" >                  .:++***#######**++::.
-            .:+*#########################*+.
-         :*##################################*+.
-      :*#############**+++::::::++**#############+
-    :###########*:.                   .:+##########+
-   *#########*.                           .+#########.
- .#########+                                 +########:
- ########*.              :+*+:                .########.
-+########              .#######:               :#######*
-########.              #########.               ########
-########.             .#########+               ########
-+#######+             :##########              +#######+
- *#######+            *##########             +#######*
-  *########:          ###########*          +########*
-   :#########*+.    .*############*:.   .+*#########:
-     :*##########################################*:
-        :+####################################*:
-            .:+*#########################*+:.
-                  .:*##############*+:.
-                    .##############
-                   :################.
-                 :###################*:
-               :#########*++++#########*.
-              #########+       .#########:
-             #########+          #########
-            .#########.          #########+
-            +#########:          #########*
-            +#########+          #########*
-             +*#######:          +######*+.</pre>			</a>
-			<div class="piede__social piede__social--sinistra" style="--bordo:0.2143"><span class="social social--onlyfans social--senza" aria-hidden="true" data-contorno="                          
-        :+**##**+:        
-     .+###**++**###+.     
-    +##*:        :*##+    
-   +##:            :##+   
-  :##. :*###*:*####*.##:  
-  ##+ +###########*. +##  
- .##..###+.:#####*:  .##. 
- .##..###+.:#####+   .##. 
-  ##+ +#######*.     +##  
-  :##. :*###*:      .##:  
-   +##:            :##+   
-    +##*:        :*##+    
-     .+###**++**###+.     
-        :+**##**+:        
-                          " data-pieno="         ·░░░░░░·         
-      ░▒▒░·    ·░▒▒░      
-    ░▒░   ··░░··   ░▒░    
-   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   
-  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  
- ░▒  ▓▓▒·   ·▒·     ▒  ▒░ 
- ▓  ░▓░           ·▓▓░  ▓ 
-·▓  ▓▓   ░▓▒     ·▒▓▓▓  ▓·
-·▓  ▓▓   ░▓▒     ░▓▓▓▓  ▓·
- ▓  ░▓░       ·▓▓▓▓▓▓░  ▓ 
- ░▒  ▓▓▒·   ·▒▓▓▓▓▓▓▓  ▒░ 
-  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  
-   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   
-    ░▒░   ··░░··   ░▒░    
-      ░▒▒░·    ·░▒▒░      
-         ·░░░░░░·         " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></span><span class="social social--facebook social--senza" aria-hidden="true" data-contorno="                          
-        :+**##**+:        
-     .+###**++**###+.     
-    :##*:        :*##+    
-   +##:       :*## :##+   
-  :##.       *##*+  .##:  
-  ##+      .*#*:     +##  
- .##.    .:+##+::    .##. 
- .##.    :#######.   .##. 
-  ##+    .:+##+::    +##  
-  :##.     :##:     .##:  
-   +##:    :##:    :##+   
-    +##*:  :##:  :*##+    
-     .+###**##**###+.     
-        :+*####*+:        
-           .++.           " data-pieno="         ·░░░░░░·         
-      ░▒▒░·    ·░▒▒░      
-    ░▓░   ··░░··   ░▒░    
-   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   
-  ▒░  ▒▓▓▓▓▓▓▓░·  ▓▒  ░▒  
- ░▒  ▓▓▓▓▓▓▓▓·  ··▓▓▓  ▒░ 
- ▓  ░▓▓▓▓▓▓▓· ·▒▓▓▓▓▓░  ▓ 
-·▓  ▓▓▓▓▓▓▒░  ░▒▒▓▓▓▓▓  ▓·
-·▓  ▓▓▓▓▓░       ▒▓▓▓▓  ▓·
- ▓  ░▓▓▓▓▓▒░  ░▒▒▓▓▓▓░  ▓ 
- ░▒  ▓▓▓▓▓▓▒  ▒▓▓▓▓▓▓  ▒░ 
-  ▒░  ▒▓▓▓▓▒  ▒▓▓▓▓▒  ░▒  
-   ▒░  ·▒▓▓▒  ▒▓▓▒·  ░▒   
-    ░▒░   ··  ··   ░▒░    
-      ░▒▒░·    ·░▒▒░      
-         ·░░  ░░·         " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></span></div><div class="piede__social piede__social--destra" style="--bordo:0.7679"><a class="social social--instagram" href="https://www.instagram.com/fomes.eu/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" data-contorno="                          
-     :**##########**:     
-   :###*++++++++++*###:   
-  +##:            *####+  
-  ##:     .:++:. .##*:##  
- .##.   .*######*.   .##. 
- .##.  .##*.  .*##.  .##. 
- .##.  +#*      *#+  .##. 
- .##.  +#*      *#+  .##. 
- .##.  .##*.  .+##.  .##. 
- .##.   .*######*.   .##. 
-  ##:     .:++:.     :##  
-  +##:              :##+  
-   :###*++++++++++*###:   
-     :**##########**:     
-                          " data-pieno="     ·░░░░░░░░░░░░░░·     
-   ░▒▒·            ·▒▒░   
-  ▒▒   ·░░░░░░░░░░·   ▒▒  
- ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓·    ░▒ 
- ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓  ·▒  ▓·
-·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·
-·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·
-·▓  ▓▓▓░  ▓▓▓▓▓▓· ░▓▓▓  ▓·
-·▓  ▓▓▓░ ·▓▓▓▓▓▓· ░▓▓▓  ▓·
-·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·
-·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·
- ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓▓▓▓▒  ▓·
- ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒ 
-  ▒▒   ·░░░░░░░░░░·   ░▒  
-   ░▒▒·            ·░▒░   
-     ·░░░░░░░░░░░░░░·     " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></a><span class="social social--tiktok social--senza" aria-hidden="true" data-contorno="                          
-     :**##########**:     
-   :###*++++++++++*###:   
-  +##:       :::    :##+  
-  ##:        *##     :##  
- .##.        *###+:  .##. 
- .##.      . *#####. .##. 
- .##.   +### *#* .:  .##. 
- .##.  *##*+ *#*     .##. 
- .##. .##+   *#*     .##. 
- .##.  ##*..:##+     .##. 
-  ##:  .*#####+      :##  
-  +##:   .:::       :##+  
-   :###*++++++++++*###:   
-     :**##########**:     
-                          " data-pieno="     ·░░░░░░░░░░░░░░·     
-   ░▒▒·            ·▒▒░   
-  ▒▒   ·░░░░░░░░░░·   ▒▒  
- ▒░  ▒▓▓▓▓▓▓▓▒▒▒▓▓▓▓▒  ░▒ 
- ▓  ▒▓▓▓▓▓▓▓▓·  ▓▓▓▓▓▒  ▓ 
-·▓  ▓▓▓▓▓▓▓▓▓·   ░▒▓▓▓  ▓·
-·▓  ▓▓▓▓▓▓▓▓▓·     ▓▓▓  ▓·
-·▓  ▓▓▓▓░   ▓· ·▓▓▒▓▓▓  ▓·
-·▓  ▓▓▓·  ·░▓· ·▓▓▓▓▓▓  ▓·
-·▓  ▓▓▓  ░▓▓▓· ·▓▓▓▓▓▓  ▓·
-·▓  ▓▓▓   ▒▓▒  ░▓▓▓▓▓▓  ▓·
- ▓  ▒▓▓▓·     ░▓▓▓▓▓▓▒  ▓ 
- ▒░  ▒▓▓▓▓▒▒▒▓▓▓▓▓▓▓▒  ░▒ 
-  ▒▒   ·░░░░░░░░░░·   ▒▒  
-   ░▒▒·            ·▒▒░   
-     ·░░░░░░░░░░░░░░·     " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></span></div>		</div>
-	</div>
-	<div class="piede__righe">
-					<span>FOMES S.R.L. · Via Borgo Santa Maria 38, 60038 San Paolo di Jesi (AN), Italy</span>
-					<span lang="it">Registro Imprese delle Marche, codice fiscale e numero di iscrizione 03050670425 · P.IVA 03050670425 · Capitale sociale € 1.050,00 i.v.</span>
-					<span>© 2026</span>
-						<a href="mailto:support@fomes.eu">Customer care · complaints → support@fomes.eu</a>
-									<a href="/manual/">Use &amp; maintenance →</a>
-			<a href="/open/">How to open →</a>
-						<a href="/product/">Product info →</a>
-				<a href="#top">Back to top ↑</a>
-	</div>
-</footer>
 
-<div class="drawer drawer--avviso" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Stay in contact">
-	<div class="drawer__veil" data-drawer-close></div>
-	<div class="drawer__panel" data-lenis-prevent>
-		<div class="drawer__head">
-			<span>STAY IN CONTACT</span>
-			<button type="button" data-drawer-close>[ CLOSE ]</button>
-		</div>
-										<form class="iscrizione" data-iscrizione data-azione="https://517de8f7.sibforms.com/serve/MUIFAGNL05mPDeb9tP8jdlpsllCLoD3ycvXPTVx-h0bomluBWXcUXovq0mL-6pVGuxqBcUCV-gmay9fByNgLuvKYpH9fM3LzT0jiEzt9UKQfvy2WBWA4P4FvwyELAnyJuLgU-BBpsjMOeCB8XPU_y8lFh_KpTOhWXPmJdmXGa9uHVELxqcMJxkJB84VKNLoe1y1_6cdffU3e0N1hSA==" novalidate>
-								<input type="text" name="email_address_check" value="" class="iscrizione__trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
-				<input type="hidden" name="locale" value="it">
-								<input type="hidden" name="PAESE" value="">
-				<p class="iscrizione__testo">Coming soon. Leave your email to follow TU.BOH and be the first to know when it is available.</p>
-				<label class="iscrizione__campo"><span>Email</span>
-					<input type="email" name="EMAIL" autocomplete="email" required inputmode="email" spellcheck="false"></label>
-				<p class="iscrizione__finitura" hidden>Finish: <span data-finitura></span></p>
-				<input type="hidden" name="FINITURA" value="">
-				<label class="iscrizione__consenso"><input type="checkbox" name="consenso" required>
-					<span>I agree to receive emails about TU.BOH. I can unsubscribe at any time.</span></label>
-												<p class="iscrizione__informativa"><a href="https://www.iubenda.com/privacy-policy/69963567" class="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy policy</a></p>
-				<button type="submit" class="iscrizione__invia">[ STAY IN CONTACT ]</button>
-								<p class="iscrizione__manca" role="alert" hidden data-email="Please enter a valid email." data-consenso="Please tick the box to continue."></p>
-				<p class="iscrizione__errore" role="alert" hidden>Something went wrong. Please write to <a href="mailto:support@fomes.eu">support@fomes.eu</a></p>
-								<div class="iscrizione__fatto" role="status" aria-live="polite" hidden><p>Almost done: check your inbox and confirm your email.</p><p class="iscrizione__cartelle">Can&#039;t find it? Check your Updates or Spam folder.</p></div>
-				<p class="iscrizione__confermata" id="iscrizione-confermata" hidden>Email confirmed. We&#039;ll write to you about TU.BOH and when it is available.</p>
-			</form>
-			</div>
+<div id="ultima"><footer id="chiusa">
+	<button id="cima" type="button" aria-label="Back to top"></button>
+	<nav id="social" aria-label="Social"></nav>
+	<div id="dati" class="dati"><a href="mailto:support@fomes.eu">Customer care · complaints → support@fomes.eu</a><span lang="en">FOMES S.R.L. · Via Borgo Santa Maria 38, 60038 San Paolo di Jesi (AN), Italy</span><span lang="it">Registro Imprese delle Marche, codice fiscale e numero di iscrizione 03050670425 · P.IVA 03050670425 · Capitale sociale € 1.050,00 i.v. · © 2026</span>
 </div>
+</footer></div>
+<div id="testi"></div>
+<div id="frecce" aria-hidden="true"></div>
+<div id="velo" aria-hidden="true"></div>
+
+<div class="piede">
+	<div class="piede__riga"><nav class="indice" aria-label="Index"></nav></div>
+	<nav class="pagine pagine--giu" aria-label="Pages"><a href="/manual/" class="qui-sei" aria-current="page">USE &amp; MAINTENANCE</a><a href="/open/">HOW TO OPEN</a><a href="/product/">PRODUCT INFO</a></nav>
+</div>
+<button id="scorri" type="button">[ SCROLL <i>↓</i> ]</button>
 
 
-<script id="gsap-js" src="/wp-content/themes/fomes2/assets/vendor/gsap.min.js?ver=3.15.0"></script>
-<script id="gsap-st-js" src="/wp-content/themes/fomes2/assets/vendor/ScrollTrigger.min.js?ver=3.15.0"></script>
-<script id="lenis-js" src="/wp-content/themes/fomes2/assets/vendor/lenis.min.js?ver=1.3.26"></script>
-<script id="fomes2-js-extra">
-var FOMES2 = {"seq":{"01":{"base":"/wp-content/themes/fomes2/assets/seq/01/","n":145,"webp":true,"avif":true,"v":"0bdf0922e9"},"02":{"base":"/wp-content/themes/fomes2/assets/seq/02/","n":145,"webp":true,"avif":true,"v":"3eb80af8e3"},"03":{"base":"/wp-content/themes/fomes2/assets/seq/03/","n":217,"webp":true,"avif":true,"v":"2e0671ffdd"},"04":{"base":"/wp-content/themes/fomes2/assets/seq/04/","n":109,"webp":true,"avif":true,"v":"794bf6b63f"},"05":{"base":"/wp-content/themes/fomes2/assets/seq/05/","n":109,"webp":true,"avif":true,"v":"e478a1ee52"},"06":{"base":"/wp-content/themes/fomes2/assets/seq/06/","n":217,"webp":true,"avif":true,"v":"402f0d63d3"}},"seqTel":{"01":{"base":"/wp-content/themes/fomes2/assets/seq-tel/01/","n":145,"webp":true,"avif":true,"v":"fc8ae25f29"},"02":{"base":"/wp-content/themes/fomes2/assets/seq-tel/02/","n":145,"webp":true,"avif":true,"v":"9dd61c2692"},"03":{"base":"/wp-content/themes/fomes2/assets/seq-tel/03/","n":217,"webp":true,"avif":true,"v":"6c17f1c1b5"},"04":{"base":"/wp-content/themes/fomes2/assets/seq-tel/04/","n":109,"webp":true,"avif":true,"v":"a6af59f05f"},"05":{"base":"/wp-content/themes/fomes2/assets/seq-tel/05/","n":109,"webp":true,"avif":true,"v":"1bfe0f0875"},"06":{"base":"/wp-content/themes/fomes2/assets/seq-tel/06/","n":217,"webp":true,"avif":true,"v":"8429d6b5f2"}}};
-//# sourceURL=fomes2-js-extra
-</script>
-<script id="fomes2-js" src="/wp-content/themes/fomes2/assets/js/fomes2.js?ver=1798639765"></script>
-<script id="fomes2-manuale-js" src="/wp-content/themes/fomes2/assets/js/fomes2-manuale.js?ver=1796307159"></script>
+<script type="application/json" id="fomes-dati">{"pagina":"manuale","lingua":"en","casa":"/wp-content/themes/fomes2/assets/vivo/dati/","v":"5aa59b4e","indirizzi":{"manuale":"/manual/"},"testi":{"titolo":"TU.BOH — Windproof cigarette case","formula":"READ BEFORE USE. ADULTS ONLY.","passi":[{"k":"01","etichetta":"Use","righe":["TU.BOH arrives assembled: a borosilicate glass tube between two shells, the mouthpiece and the bottom shell, with the TPU soft cap and four O‑rings already fitted."]},{"k":"02","etichetta":"Use","righe":["Slide off the soft cap. The hole is for hooking the soft cap alone, so you don't lose it while you use TU.BOH."]},{"k":"03","etichetta":"Use","righe":["Slide the mouthpiece off the glass tube."]},{"k":"04","etichetta":"Use","righe":["Insert the cigarette into the mouthpiece until it stops."]},{"k":"05","etichetta":"Use","righe":["Light the cigarette outside the tube, then slide the mouthpiece back into the glass tube. The O‑rings make it smooth to slide and tight to close."]},{"k":"06","etichetta":"Airflow control","righe":["To adjust the airflow, slide the shells apart: the vents open, a little or all the way. Always open the vents at both ends."]},{"k":"07","etichetta":"Airflow control","righe":["Slide the shells together. The glass tube covers the vents and no air passes.","DO NOT CLOSE OR PUT AWAY TU.BOH WITH A LIT CIGARETTE INSIDE. Always extinguish it fully, outside TU.BOH."]},{"k":"08","etichetta":"Use","righe":["Before the ember reaches the mouthpiece, slide it off, remove the cigarette and extinguish it outside TU.BOH.","After each use, empty the ash out of the tube.","Slide the soft cap back on: it seals the case."]}]},"contatto":{"testo":"Coming soon. Leave your email to follow TU.BOH and be the first to know when it is available.","email":"Email","consenso":"I agree to receive emails about TU.BOH. I can unsubscribe at any time.","privacy":"Privacy policy","fatto":"Almost done: check your inbox and confirm your email.","errore":"Something went wrong. Please write to","manca_email":"Please enter a valid email.","manca_consenso":"Please tick the box to continue.","cartelle":"Can't find it? Check your Updates or Spam folder.","confermata":"Email confirmed. We'll write to you about TU.BOH and when it is available.","titolo":"STAY IN CONTACT","invia":"STAY IN CONTACT","chiudi":"CLOSE"},"modulo":"https://517de8f7.sibforms.com/serve/MUIFAGNL05mPDeb9tP8jdlpsllCLoD3ycvXPTVx-h0bomluBWXcUXovq0mL-6pVGuxqBcUCV-gmay9fByNgLuvKYpH9fM3LzT0jiEzt9UKQfvy2WBWA4P4FvwyELAnyJuLgU-BBpsjMOeCB8XPU_y8lFh_KpTOhWXPmJdmXGa9uHVELxqcMJxkJB84VKNLoe1y1_6cdffU3e0N1hSA==","informativa":"https://www.iubenda.com/privacy-policy/69963567","posta":"support@fomes.eu","social":{"disegni":{"instagram":{"contorno":["                          ","     :**##########**:     ","   :###*++++++++++*###:   ","  +##:            *####+  ","  ##:     .:++:. .##*:##  "," .##.   .*######*.   .##. "," .##.  .##*.  .*##.  .##. "," .##.  +#*      *#+  .##. "," .##.  +#*      *#+  .##. "," .##.  .##*.  .+##.  .##. "," .##.   .*######*.   .##. ","  ##:     .:++:.     :##  ","  +##:              :##+  ","   :###*++++++++++*###:   ","     :**##########**:     ","                          "],"pieno":["     ·░░░░░░░░░░░░░░·     ","   ░▒▒·            ·▒▒░   ","  ▒▒   ·░░░░░░░░░░·   ▒▒  "," ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓·    ░▒ "," ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓  ·▒  ▓·","·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·","·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·","·▓  ▓▓▓░  ▓▓▓▓▓▓· ░▓▓▓  ▓·","·▓  ▓▓▓░ ·▓▓▓▓▓▓· ░▓▓▓  ▓·","·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·","·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·"," ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓▓▓▓▒  ▓·"," ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒ ","  ▒▒   ·░░░░░░░░░░·   ░▒  ","   ░▒▒·            ·░▒░   ","     ·░░░░░░░░░░░░░░·     "]},"facebook":{"contorno":["                          ","        :+**##**+:        ","     .+###**++**###+.     ","    :##*:        :*##+    ","   +##:       :*## :##+   ","  :##.       *##*+  .##:  ","  ##+      .*#*:     +##  "," .##.    .:+##+::    .##. "," .##.    :#######.   .##. ","  ##+    .:+##+::    +##  ","  :##.     :##:     .##:  ","   +##:    :##:    :##+   ","    +##*:  :##:  :*##+    ","     .+###**##**###+.     ","        :+*####*+:        ","           .++.           "],"pieno":["         ·░░░░░░·         ","      ░▒▒░·    ·░▒▒░      ","    ░▓░   ··░░··   ░▒░    ","   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   ","  ▒░  ▒▓▓▓▓▓▓▓░·  ▓▒  ░▒  "," ░▒  ▓▓▓▓▓▓▓▓·  ··▓▓▓  ▒░ "," ▓  ░▓▓▓▓▓▓▓· ·▒▓▓▓▓▓░  ▓ ","·▓  ▓▓▓▓▓▓▒░  ░▒▒▓▓▓▓▓  ▓·","·▓  ▓▓▓▓▓░       ▒▓▓▓▓  ▓·"," ▓  ░▓▓▓▓▓▒░  ░▒▒▓▓▓▓░  ▓ "," ░▒  ▓▓▓▓▓▓▒  ▒▓▓▓▓▓▓  ▒░ ","  ▒░  ▒▓▓▓▓▒  ▒▓▓▓▓▒  ░▒  ","   ▒░  ·▒▓▓▒  ▒▓▓▒·  ░▒   ","    ░▒░   ··  ··   ░▒░    ","      ░▒▒░·    ·░▒▒░      ","         ·░░  ░░·         "]},"tiktok":{"contorno":["                          ","     :**##########**:     ","   :###*++++++++++*###:   ","  +##:       :::    :##+  ","  ##:        *##     :##  "," .##.        *###+:  .##. "," .##.      . *#####. .##. "," .##.   +### *#* .:  .##. "," .##.  *##*+ *#*     .##. "," .##. .##+   *#*     .##. "," .##.  ##*..:##+     .##. ","  ##:  .*#####+      :##  ","  +##:   .:::       :##+  ","   :###*++++++++++*###:   ","     :**##########**:     ","                          "],"pieno":["     ·░░░░░░░░░░░░░░·     ","   ░▒▒·            ·▒▒░   ","  ▒▒   ·░░░░░░░░░░·   ▒▒  "," ▒░  ▒▓▓▓▓▓▓▓▒▒▒▓▓▓▓▒  ░▒ "," ▓  ▒▓▓▓▓▓▓▓▓·  ▓▓▓▓▓▒  ▓ ","·▓  ▓▓▓▓▓▓▓▓▓·   ░▒▓▓▓  ▓·","·▓  ▓▓▓▓▓▓▓▓▓·     ▓▓▓  ▓·","·▓  ▓▓▓▓░   ▓· ·▓▓▒▓▓▓  ▓·","·▓  ▓▓▓·  ·░▓· ·▓▓▓▓▓▓  ▓·","·▓  ▓▓▓  ░▓▓▓· ·▓▓▓▓▓▓  ▓·","·▓  ▓▓▓   ▒▓▒  ░▓▓▓▓▓▓  ▓·"," ▓  ▒▓▓▓·     ░▓▓▓▓▓▓▒  ▓ "," ▒░  ▒▓▓▓▓▒▒▒▓▓▓▓▓▓▓▒  ░▒ ","  ▒▒   ·░░░░░░░░░░·   ▒▒  ","   ░▒▒·            ·▒▒░   ","     ·░░░░░░░░░░░░░░·     "]},"onlyfans":{"contorno":["                          ","        :+**##**+:        ","     .+###**++**###+.     ","    +##*:        :*##+    ","   +##:            :##+   ","  :##. :*###*:*####*.##:  ","  ##+ +###########*. +##  "," .##..###+.:#####*:  .##. "," .##..###+.:#####+   .##. ","  ##+ +#######*.     +##  ","  :##. :*###*:      .##:  ","   +##:            :##+   ","    +##*:        :*##+    ","     .+###**++**###+.     ","        :+**##**+:        ","                          "],"pieno":["         ·░░░░░░·         ","      ░▒▒░·    ·░▒▒░      ","    ░▒░   ··░░··   ░▒░    ","   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   ","  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  "," ░▒  ▓▓▒·   ·▒·     ▒  ▒░ "," ▓  ░▓░           ·▓▓░  ▓ ","·▓  ▓▓   ░▓▒     ·▒▓▓▓  ▓·","·▓  ▓▓   ░▓▒     ░▓▓▓▓  ▓·"," ▓  ░▓░       ·▓▓▓▓▓▓░  ▓ "," ░▒  ▓▓▒·   ·▒▓▓▓▓▓▓▓  ▒░ ","  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  ","   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   ","    ░▒░   ··░░··   ░▒░    ","      ░▒▒░·    ·░▒▒░      ","         ·░░░░░░·         "]}},"indirizzi":{"instagram":"https://www.instagram.com/fomes.eu/"},"scheda":"opens in a new tab"}}</script>
+<script type="module" src="/wp-content/themes/fomes2/assets/vivo/js/pagine.js?ver=cee2c80c" onerror="document.documentElement.classList.add('senza')"></script>
+<script nomodule>document.documentElement.classList.add('senza')</script>
 </body>
 </html>

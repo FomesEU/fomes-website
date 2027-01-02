@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-ora="bianco">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/wp-content/themes/fomes2/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/wp-content/themes/fomes2/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/wp-content/themes/fomes2/assets/img/apple-touch-icon.png">
-<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('fomes-eta')==='1')h.classList.add('eta-ok')}catch(e){}})(document.documentElement)</script>
+<script>(function(h){var k=h.classList,s=false;k.add('js');try{s=sessionStorage.getItem('fomes-eta')==='1'}catch(e){}if(!s)k.add('chiede');setTimeout(function(){if(!document.body.dataset.viva)k.add('senza')},20000)})(document.documentElement)</script>
+<link rel="preload" as="font" type="font/woff2" href="/wp-content/themes/fomes2/assets/fonts/NotoSansMono-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/wp-content/themes/fomes2/assets/fonts/NotoSansMono-700.woff2" crossorigin>
+<script>window.fetch&&(window.fomesPresto=(function(u){return{u:u,p:fetch(u).catch(function(){return null})}})("/wp-content/themes/fomes2/assets/vivo/dati/tuboh.fms?v=5aa59b4e"))</script>
 <title>Información del producto · TU.BOH by FOMES</title>
 <meta name='robots' content='max-image-preview:large' />
 <meta name="description" content="TU.BOH — Estuche antiviento para cigarrillo">
@@ -19,8 +23,8 @@
 <link rel="alternate" hreflang="x-default" href="https://www.fomes.eu/product/">
 
 
-<link rel='stylesheet' id='fomes2-css' href='/wp-content/themes/fomes2/assets/css/fomes2.css?ver=1798642019' media='all' />
-<link rel='stylesheet' id='fomes2-prodotto-css' href='/wp-content/themes/fomes2/assets/css/fomes2-prodotto.css?ver=1798640966' media='all' />
+<link rel='stylesheet' id='fomes2-vivo-css' href='/wp-content/themes/fomes2/assets/vivo/css/vivo.css?ver=1798883823' media='all' />
+<link rel='stylesheet' id='fomes2-vivo-pagine-css' href='/wp-content/themes/fomes2/assets/vivo/css/vivo-pagine.css?ver=1798819750' media='all' />
 <link rel="canonical" href="https://www.fomes.eu/product/es/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FOMES">
@@ -28,22 +32,17 @@
 <meta property="og:title" content="Información del producto · TU.BOH by FOMES">
 <meta property="og:description" content="TU.BOH — Estuche antiviento para cigarrillo">
 <meta property="og:url" content="https://www.fomes.eu/product/es/">
-<meta property="og:image" content="https://www.fomes.eu/wp-content/themes/fomes2/assets/img/anteprima-tuboh.jpg">
+<meta property="og:image" content="https://www.fomes.eu/wp-content/themes/fomes2/assets/img/anteprima-prodotto.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TU.BOH">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="blog wp-theme-fomes2 theme-fomes2 t2-interna t2-prodotto">
+<body class="blog wp-theme-fomes2 theme-fomes2 t2-interna t2-prodotto" data-quale="prodotto">
 
-<div class="eta eta--schermo" id="eta" role="dialog" aria-labelledby="eta-domanda" tabindex="-1" data-nosnippet>
-	<div class="eta__testo">
-		<p class="eta__adulti">Solo para adultos.</p>
-		<p class="eta__domanda" id="eta-domanda">¿Tienes 18 años o más?</p>
-		<p class="eta__chiuso" id="eta-chiuso" role="status" data-testo="Este sitio es solo para adultos."></p>
-	</div>
-	<pre class="asc asc--titolo eta__numero" aria-hidden="true" style="--col:45" >                     ...
+<div id="eta" role="dialog" aria-modal="true" aria-labelledby="eta-domanda" tabindex="-1" data-nosnippet>
+	<pre class="eta__numero" aria-hidden="true">                     ...
    .*####*        +#######*.
 .+#######*       ###########.       ...
  ########*      :####   ####+       *##*
@@ -55,54 +54,50 @@
      *###*      ####+   +####       *##*
  .###########.  :###########:       .::.
  .###########.   .*#######*.
-                     ...</pre>	<div class="eta__risposte">
-				<button type="button" class="tasto tasto--misto eta__risposta eta__risposta--si" data-tasto data-eta="si"><canvas class="tasto__forma" aria-hidden="true"></canvas><span class="tasto__testo">SÍ</span></button>
-				<button type="button" class="tasto tasto--misto eta__risposta eta__risposta--no" data-tasto data-eta="no"><canvas class="tasto__forma" aria-hidden="true"></canvas><span class="tasto__testo">NO</span></button>
+                     ...</pre>
+	<div class="eta__testo">
+		<p class="eta__adulti">Solo para adultos.</p>
+		<p class="eta__domanda" id="eta-domanda">¿Tienes 18 años o más?</p>
+		<p class="eta__chiuso" id="eta-chiuso" role="status" data-testo="Este sitio es solo para adultos."></p>
+	</div>
+	<div class="eta__risposte">
+				<button type="button" class="tasto" data-eta="si"><span class="tasto__testo">SÍ</span></button>
+				<button type="button" class="tasto" data-eta="no"><span class="tasto__testo">NO</span></button>
 			</div>
 </div>
-<script>(function(d,h){var e=d.getElementById('eta'),k=h.classList;if(!e||k.contains('eta-ok'))return;k.add('eta-su');e.addEventListener('click',function(v){var b=v.target.closest&&v.target.closest('[data-eta]');if(!b||!k.contains('eta-su')||k.contains('eta-no'))return;var s=b.getAttribute('data-eta')==='si';if(s){try{sessionStorage.setItem('fomes-eta','1')}catch(x){}k.remove('eta-su');k.add('eta-ok')}else{var c=d.getElementById('eta-chiuso');k.add('eta-no');if(c){c.textContent=c.getAttribute('data-testo');e.setAttribute('aria-labelledby','eta-chiuso')}e.focus({preventScroll:true})}d.dispatchEvent(new CustomEvent('fomes-eta',{detail:{risposta:s?'si':'no',tastiera:v.detail===0}}))})})(document,document.documentElement)</script>
-
+<script>(function(d,h){var e=d.getElementById('eta'),k=h.classList;if(!e||!k.contains('chiede'))return;var n=e.querySelector('.eta__numero');setTimeout(function(){if(!n.dataset.segno)n.classList.add('vecchio')},3000);e.addEventListener('click',function(v){var b=v.target.closest&&v.target.closest('[data-eta]');if(!b||!k.contains('chiede')||e.classList.contains('no'))return;var s=b.getAttribute('data-eta')==='si';if(s){try{sessionStorage.setItem('fomes-eta','1')}catch(x){}k.remove('chiede')}else{var c=d.getElementById('eta-chiuso');e.classList.add('no');c.textContent=c.getAttribute('data-testo');e.setAttribute('aria-labelledby','eta-chiuso');e.focus({preventScroll:true})}d.dispatchEvent(new CustomEvent('fomes-eta',{detail:{risposta:s?'si':'no'}}))})})(document,document.documentElement)</script>
 
 <header class="testa">
-	<a class="testa__logo testa__logo--3d" href="/es/" aria-label="FOMES">
-					<img src="/wp-content/themes/fomes2/assets/logo3d/000.webp" alt="FOMES" width="140" height="23" data-n="120" data-base="/wp-content/themes/fomes2/assets/logo3d/">
-			</a>
-		<nav class="lingue" aria-label="Idioma">
-					<a href="/product/" hreflang="en" lang="en" aria-label="English">EN</a>
-					<a href="/product/it/" hreflang="it" lang="it" aria-label="Italiano">IT</a>
-					<a href="/product/de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-					<a href="/product/fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
-					<a href="/product/es/" hreflang="es" lang="es" aria-label="Español" aria-current="page">ES</a>
-					<a href="/product/nl/" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a>
-			</nav>
-					<nav class="pagine" aria-label="Páginas">
-					<a href="/manual/es/">Uso y mantenimiento →</a>
-					<a href="/open/es/">Cómo abrir →</a>
-					<a href="/product/es/" aria-current="page">Info del producto →</a>
-			</nav>
-			<a class="tasto tasto--misto testa__buy testa__buy--iscrizione" lang="en" href="/es/#fine" data-buy data-tasto aria-label="Stay in contact"><canvas class="tasto__forma" aria-hidden="true"></canvas><span class="tasto__testo">STAY IN CONTACT</span></a>
-	</header>
+	<a class="testa__logo" href="/es/" aria-label="FOMES"><img src="/wp-content/themes/fomes2/assets/vivo/dati/logo3d.webp?v=5aa59b4e" alt="FOMES" width="140" height="23"></a>
+	<nav class="lingue" aria-label="Idioma">
+								<a href="/product/" hreflang="en" lang="en" aria-label="English">EN</a>
+											<a href="/product/it/" hreflang="it" lang="it" aria-label="Italiano">IT</a>
+											<a href="/product/de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+											<a href="/product/fr/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+											<b lang="es" aria-current="page"><span class="nascosto">Español</span><span aria-hidden="true">ES</span></b>
+											<a href="/product/nl/" hreflang="nl" lang="nl" aria-label="Nederlands">NL</a>
+						</nav>
+	<nav class="pagine pagine--su" aria-label="Páginas"><a href="/manual/es/">USO Y MANTENIMIENTO<span class="freccia" aria-hidden="true"> →</span></a><a href="/open/es/">CÓMO ABRIR<span class="freccia" aria-hidden="true"> →</span></a><a href="/product/es/" class="qui-sei" aria-current="page">INFO DEL PRODUCTO<span class="freccia" aria-hidden="true"> →</span></a></nav>
+	<button class="tasto" type="button" lang="en"><span class="tasto__testo">STAY IN CONTACT</span></button>
+</header>
 
-<main id="top" class="prod">
-	<header class="prod__capo">
+<canvas id="palco" role="img" aria-label="TU.BOH, estuche antiviento para cigarrillo, en tres dimensiones: arrastra para girarlo"></canvas>
+
+<main id="top">
+<div id="fermo" class="fermo fermo--prodotto">
 		<p class="prod__etichetta">[ Información del producto ]</p>
-		<h1 class="prod__nome">TU.BOH — Estuche antiviento para cigarrillo</h1>
-		<p class="prod__adulti">Solo para adultos.</p>
-	</header>
+	<h1 class="prod__nome">TU.BOH — Estuche antiviento para cigarrillo</h1>
+	<p class="prod__adulti">Solo para adultos.</p>
+	<figure class="prod__tipo"><img class="fermo__foto" src="/wp-content/themes/fomes2/assets/img/tuboh.webp" alt="TU.BOH GREY" lang="en" width="231" height="1040" loading="lazy" decoding="async"><figcaption><span class="nb">Tipo FMS-TB-01</span> · <span lang="en">GREY</span></figcaption></figure>
+</div>
 
-		<div class="prod__foto">
-				<figure class="prod__tipo">
-			<img src="/wp-content/themes/fomes2/assets/img/prodotto-grigio.webp" alt="TU.BOH GREY" lang="en" width="341" height="725" decoding="async">
-						<figcaption><span class="nb">Tipo FMS-TB-01</span> · <span lang="en">GREY</span></figcaption>
-		</figure>
-			</div>
+<div id="corsa"></div>
 
-	<section class="prod__fabbricante">
-		<h2>Fabricante</h2>
-				<p>FOMES S.R.L.<br><span lang="it">Sede legale:</span> Via Borgo Santa Maria 38, 60038 San Paolo di Jesi (AN), Italy<br><a href="mailto:support@fomes.eu">support@fomes.eu</a></p>
+<article id="lettura">
+	<section class="prod__fabbricante"><h2>Fabricante</h2>
+		<p>FOMES S.R.L.<br><span lang="it">Sede legale:</span> Via Borgo Santa Maria 38, 60038 San Paolo di Jesi (AN), Italy<br><a href="mailto:support@fomes.eu">support@fomes.eu</a></p>
 	</section>
-	<section class="prod__avvertenze">
-		<h2>Advertencias</h2>
+	<section class="prod__avvertenze"><h2>Advertencias</h2>
 		<h3>ADVERTENCIAS DE USO CON CIGARRILLO ENCENDIDO</h3>
 <p><b>EL TUBO DE VIDRIO Y LA CARCASA INFERIOR PUEDEN CALENTARSE.</b> Sujetar TU.BOH por la boquilla durante el uso.</p>
 <p><b>NO CERRAR NI GUARDAR TU.BOH CON UN CIGARRILLO ENCENDIDO DENTRO.</b> Apagarlo siempre del todo, fuera de TU.BOH.</p>
@@ -116,249 +111,28 @@
 <p><b>NO COLGAR TU.BOH DEL CAPUCHÓN.</b> El orificio sirve para enganchar solo el capuchón, para no perderlo.</p>
 <p><b>MANTENER FUERA DEL ALCANCE DE LOS NIÑOS.</b></p>
 	</section>
+</article>
 </main>
-<footer class="piede" id="contact">
-	<div class="piede__grafica">
-				<pre class="asc asc--fondo" aria-hidden="true" style="--col:406" > .      ..,. ..             ..      .&#039;.     ..     .            .  .  .                        ,                                                                                           ,                                                                     ....                          .                     , .                  ...                     ..  .  .,              .           .....         ,
-  .     .. ....,.       ...  .      ..&#039;,    .      .            .   . ..  .....                 ,                                                                                          ,                                                             .......,   ......                     .                     ,  .               .                         ..  .    ,.    .        .       ..      .        ,
-  .      , ,    .,   ..      ..,,,,.   ,.  .       .             .   ..,..     . ..             ,..                                                                                        ,.                ..    .      .     ..                      .     ......      ..               .    .                    &#039;....,.            .                        ..   .     ,.    .       .      .                 ,
-    .....&#039;.. ... ,...     ...,,  . ....,&#039;.&#039;       .,.......      .   .&#039;.            .       ....    ...                                                              ....                  ,                  .   .        .    ,                      .     . .            ...............,     .   ... .       ....&#039;      .           .                        ..   .       ,..  .      .    .                   ,
-        .. .    ..&#039;,   .... .  .      ,&#039; . ,,&#039;,.. .    .    .     .  ,.,             .  ....   .       ....                                                       ..      .......          ,.                 .  .   .     .    ,                      .    ,.,.   ....,..              . .,.    .      ........,     ,      .          .                        .,..            ,&#039;....   .....                    ,
-       . ...      ,,,..    .  .       ,&#039;.   . ,,, .     .   .    .  ., .,..          ..  .,,,...            .                                                  ..         .      .....      ,                 .  .   .     .    ,                       .  .,.. ,.      ....                ..   .          . .        ,.     .         .           .......     ..              .  .,. .,..                        ,
-  .... . ,....    ..  .   . ..       ..,...     &#039;&#039;&#039;.    .    .    .., . .  .         ....     ..,.            ...                                            .           ..            ...  ,                 .  . ..,.....,.. .                        . . ,. .  .       ...        .....  .    .           ,          .,.   ..        .          .        .  .         ..    .   ..,,. .                         ,.
-       .  ,.,.,....,,. ..,..      .... &#039;  ..    ,.,.,,,,,..,. .  .`...  .   .        .       ..  ,               .                               .,,...,,,,,,..         .                  .,                 ...,.   .    .   .                        . ... .    .       .,             ..  .. .           .            ,    .         .       .           ,             .  .  ..   ,  .                          ,
-      .....&#039;,...........,  ,    ..   ,.,    ....,.&#039;. ...,   ...&#039;,,.,,   .    .            ..      ,               .           ....     ......,,,,      ,       ,..     .                    ,               ..&#039;..      ..  .   .                         . . ..    .      .  .               .. .,          .              ,    .       .     ...           .               .....      , .               .         ,.
-      .   . ,&#039;.,&#039;...,.  .   ,   .    . ,       . . &#039;... ,.,..... .  .&#039;. .    .          ..        .,               .              .....  ...,..        ,         .,,   .                    ,             .,,,           ...   .                         ..   .     .   ..    ..               ..,.         .              ,    .       .                  .                 ,.        ,.                 .       &#039;.
-     .   .    &#039;. .   ,..... ...,....,...&#039;,.. ....  ..  .,  ..   ,     ,&#039; ,....&#039;     ...            .,.              .              ..,,,,...,          ,           .,   ..       .         ,          ...,, .              ,. .                          ...........,...        ..               ...       .              ,     ..     .                   .                .,..       &#039;.                ..      .
-    .   .    . ,  .  . .   ... ,    .    .,.. ..   ,.,.,.....,..,.  .  .`.     ,,,..                 ,,              .         .....        .         .,            .,    ..     ,.    .   ,      ....  .  .                ...                      ....,.    .    ,             .              .  .   ..              .,       .     .                  .                 ,   .      ,                 .
-    .  .    ..  ,  ....     .,, ..  .     ,,,&#039;,,.,,&#039;,&#039;.&#039;,.,....,,&#039;,,... ,.,     .  .          ,        ,,.            .           .         .        .  ,            .,     ..   ...  .    ,    .,.     .  .                ., .                         .      .  . .            .             ..  .  .                ,        .     .      .,...      .                .,     .      ,..           ...
-     .           &#039;  .,       ...,..,.,,,,&#039;&#039;,,  .,. ,.&#039;.,    .,,,..&#039;,...,,....   .   .        ..           .,..,........       .. .          .         .,              .,.      .. .. .     , .,.        . . .                ., .                        .     ...   .             ..         ..     .. ..........               .      . ....      ....... ........ .,,,,.      .       ..,,,.     .
-  ...            ..  .        ....,,.  .,. .,.,..,,.,,,.,,......,,,,,&#039;&#039;&#039;,,,.,.  ..  .   .   .,                    .   ,,.      ,             ..        &#039;                .,,..... ..,      .&#039;.          . .   .                 , ..                       . ...  .   .               ...     .       . .          ..     ,.,    ...,,.,,,`,.....       .           .,            .      .     .,.  .
- .                ,   .       .   ..,,,&#039;.&#039;,,&#039;,,..   .,    ,.    ,,&#039;,,..    .......,,,..   ,,,,                   .      .,,   .,              .       ...               ..       ..,     ,,&#039;..      . ...     .... ..  .........,,...,.,...................,,...,,,,.,                  .... .      .             .,.....   ,, .     ..,,,       .   ..          ..               .    .        ,,.
-                   ,  ....    .  . .,..``&#039;,,.   ...  .      ,,,,. ..   ....   .,,,.  .,... ,,           .        .       ..&#039;,,.              .,,      , .             ..         .. ....,  . ......,...     ...   .   .                .                  .       ..&#039;..            ,&#039;       ,.     .             ,. .         &#039;,  ...,  &#039;.........,.......     ..                 .    .         ,.
-                    ,     .   ....,.  ,&#039;.. . .,.     .      ,,&#039;   ..,...........&#039;   ,. .. ,.          ... .      .        &#039;,,           .....  .,,    ,  .          .           .,,....       .  .         .                          .                        ..    ,,.         .,,.       .      .            ,.   .         ..,   ,. ,         ,          ..                    .   .        . ,
-                    .,.    .,,,..   .,&#039;... .   ......,..,,,,.  &#039;..          ...,,,.,    .,....          ....     .       &#039;  .,        ,.          ,. ,   .         .           ., ,    ...    ..                                       .                               ....    ,,,,         .      .           ,,      ...    .   ..,   ,         .         .                      .. .         . &#039;
-                      ,.. .. &#039;&#039;.. ..., .. ..   .,.   ,,,,.   .. ,.       .,..  .  ,.  .. .               . ...   .      ,    ,.     .,              ,&#039;.,.         .           .,  ..      ....,                                         .                                 .,..&#039;,.           .     .          .,.           .  .  .  .  ,           .       .        .......          .,     .....   .
-                       , .&#039;.,&#039;`,,&#039;,&#039;&#039;,&#039;,&#039;,,..,  .,..`,....,,.... ...  ,,.  .   .   ...   .           ....,    ....     ,   .  ......                 ,  .        .            ,     .,.       .                                          ..                               .. .               .   .        ....              ...  . .  .            .      .        .      .           ..... ....    .
-                ..     ...&#039;,&#039;&#039;&#039;&#039;&#039;&#039;&#039;,,....&#039;,,  .,.,.,    .........,..,,.   .    ,     ..........         ...     ......,,..   ..                       &#039;. .      ..           ,          ......                                             .                   ...........   .               .  .       ,,                   ....  ..      ,,      .      .       .        .          ,..  .        .
-              ..       .&#039;&#039;&#039;. &#039;`,,,.,&#039;,,,,.,..,.  .&#039;  ,..          ..     .    ..                          ,    .    ,,         .                      .,..,.  ...            ,                                                             .       ...,,,,,,..               .               ...       ,                      .,..          `.............        .         ...     .,  . .        .
-          ...,...........&#039;, ,&#039;      ,    .,.,,&#039;. ,....      .  ..........    ..                           .    .    ,           ..                      ,  .,..               ,                                                             .    .,..      .,        .       .              ,.        ..               .......,,            ,,.                  .             ....,..  .,        .
-    ......   .         ,. &#039;.,       ..     ,..,,,&#039;. ..  ...   .       .,..  ..                           .    .     ,            .                       ,   ,,.  .           ,,        ......,                                             .,......         .......  .,     .            ,,          ,           ....       . ,          .,   ,...              .                . .   ..       .
-             .       .,.,  &#039;,        ,    .,   ..&#039;,,&#039;..,                  ...                    .     .. . ..,    ,.       ...  .                       ,   . ,. .            .,.    ,,      .&#039;                                          ..,...                        ,.    .  ,...    .            &#039;.         .           . .          ,     ...,,..         .                 ,.   ,.     ..
-              .     . . ,.,,,,       ,  .  ..    &#039;,..,.  .                 . ...               .. .   .  ,... ,,, ,,.  .,...  ,&#039;...                      ,  .  ..,.,              ....      .,.                                     ......   .,                          .,. ..,,.   .  .             , .,...  .             . .         ,         ,, . ....   .       ..         ,....     ..
-               ..   . . ,..&#039;  .,     ,.   .  . ., ..  &#039;.   .....   ........ .                 ........ .,     . ,,&#039;,,..       . .  .....,                &#039; .....  ..,.                     ,.                                      .,       . ..                            .     .     .            .&#039;..&#039;........           .  .        ,          .,.,.....,,....,,,.. ...      . ,      .
-                  .,   , ,      ,   .&#039;  .. ...,.   .   ,........,,...........                     ..,  ,       ,,,&#039;..      ...  .        ,              &#039; ..        .....                 ,                                      ..,      ....   ..                                .,&#039;.....       .,,. ...,       ........,. .   .       ,         ,   . .,.,     .     ......     .,   ..
-     .         ....    , ..     ..   ,  ...   ... . .   &#039;               ...  ..           ....      ,..       ,,,,   .   .     .          ,           ., ,.         .  ...                ,                                     ,.       ..         .                             ,, .     ,..   ,,....   ,...            . ...   ....   ,        . .  ..  . ,,...           ..,..., ,..
-       ..   ..   .     . , ..    &#039;,   ,..    .  . ,. .   ,             .   .  ...        .          ..,    ,,,..,  ....,.......           ..         ,,  ,          .   . .               ..                                  .,        ,            .                           .   .        ,,.  .      ..   .           .  ,.       .,,      .. ..., ...,...,,.              ,....
-,        ........       ,.  ,.   .&#039;.,,,,    .    . ,.   ,.           .      .  ....      .         .  . ,.,,.  ....        ..             &#039;        .,,  ..           .  .  .               ,                                 ,,        .                                      ..     ........     .       .,    .           . .  .      , ......       ..   .    .&#039;            ..    .
-.,.    ..      .        , .  .. .,,,...,, .      . .,  .,           .   .....,   .  .   .          . .,&#039;,..  ..   ,..  ....               ,        , ... .          .  .   .               ,                               .,.          .                                          ,.,           .        ...   .            ..   .    ,.                .........,&#039;,        ..  .   .
-  ..,,.        .        ,. . ..  . , ,..,`        ..&#039;.,.           .  .       ... ..... .   ......,..,,,      .   .  ..                  ,,.    ...&#039;.,,..,.....   .,.. .   .                ,                             ..           .                                        ...&#039; .         .        .. . .  .             ..      ..                         . ..&#039;,,.....    .  ..
-           ... .        ...  . .,...&#039;,  . &#039;&#039;.     ,,&#039;             ...            .    .,,,,..  ....,&#039;..,.    .   .   .                   ,  ....    &#039;  . .     ....   &#039;...,   ..            .,                           .,           .                                     .,,   , .        .        ..   .,,   .             ..    .,                                .. ,,     .  .
-              .,.     .. .. ...      ,,..  .,,, ,,  &#039;..............                 .. .,          &#039;. .,  ..     .  .                    ,      ....&#039;  ...   ...       .    ..               .,                         .,.          .                                            ..         .       .   ..  ,    .             .    ,                                   .  ,,     ,.                ..
-               . .   .  ..,,.         , ,   ,,,`,..,..,,.,,....                 ...    .,.        ,&#039;., .        .   .                    ,        ..........           .                       ,.                      .,  .       .                                               ,.       .      .. ..     .,    .             .  ,.                                    ....,  .,,..,.......    ...
-             ...,...,,,,. ,&#039;,.         .,,,. .    .......  .,..........    .....        ,.  .    ,,. ,. .      .  .                     ,           .      .           .                        ,.                    .,.....      .                                                ,..   ..    .... .     .. ...   .             ..,                                        .&#039;.  ..   .... ...,..
-           ..   . ,&#039;       , .&#039;,...,.. .,&#039;.   .         ...            ....               .  .,,,.. ... ..    ....                     ..           .                  .                         ,,                   .      ......                                          &#039;        .,.   ....  ..,......    .  .  .            .&#039;.                                         .,   ..             ..
-         ..       .        ....,,.    .   ,    .           .              .                 .. .    . .   .....                        ,.                               .                         .,                                                                         .         ,        ..            ..    ..,.        . ....                                         .    ..              .</pre>						<div class="piede__perno">
-									<a class="piede__simbolo" href="/es/" aria-label="FOMES">
-											<pre class="asc asc--simbolo" aria-hidden="true" style="--col:57" >                  .:++***#######**++::.
-            .:+*#########################*+.
-         :*##################################*+.
-      :*#############**+++::::::++**#############+
-    :###########*:.                   .:+##########+
-   *#########*.                           .+#########.
- .#########+                                 +########:
- ########*.              :+*+:                .########.
-+########              .#######:               :#######*
-########.              #########.               ########
-########.             .#########+               ########
-+#######+             :##########              +#######+
- *#######+            *##########             +#######*
-  *########:          ###########*          +########*
-   :#########*+.    .*############*:.   .+*#########:
-     :*##########################################*:
-        :+####################################*:
-            .:+*#########################*+:.
-                  .:*##############*+:.
-                    .##############
-                   :################.
-                 :###################*:
-               :#########*++++#########*.
-              #########+       .#########:
-             #########+          #########
-            .#########.          #########+
-            +#########:          #########*
-            +#########+          #########*
-             +*#######:          +######*+.</pre>			</a>
-			<div class="piede__social piede__social--sinistra" style="--bordo:0.2143"><span class="social social--onlyfans social--senza" aria-hidden="true" data-contorno="                          
-        :+**##**+:        
-     .+###**++**###+.     
-    +##*:        :*##+    
-   +##:            :##+   
-  :##. :*###*:*####*.##:  
-  ##+ +###########*. +##  
- .##..###+.:#####*:  .##. 
- .##..###+.:#####+   .##. 
-  ##+ +#######*.     +##  
-  :##. :*###*:      .##:  
-   +##:            :##+   
-    +##*:        :*##+    
-     .+###**++**###+.     
-        :+**##**+:        
-                          " data-pieno="         ·░░░░░░·         
-      ░▒▒░·    ·░▒▒░      
-    ░▒░   ··░░··   ░▒░    
-   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   
-  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  
- ░▒  ▓▓▒·   ·▒·     ▒  ▒░ 
- ▓  ░▓░           ·▓▓░  ▓ 
-·▓  ▓▓   ░▓▒     ·▒▓▓▓  ▓·
-·▓  ▓▓   ░▓▒     ░▓▓▓▓  ▓·
- ▓  ░▓░       ·▓▓▓▓▓▓░  ▓ 
- ░▒  ▓▓▒·   ·▒▓▓▓▓▓▓▓  ▒░ 
-  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  
-   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   
-    ░▒░   ··░░··   ░▒░    
-      ░▒▒░·    ·░▒▒░      
-         ·░░░░░░·         " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></span><span class="social social--facebook social--senza" aria-hidden="true" data-contorno="                          
-        :+**##**+:        
-     .+###**++**###+.     
-    :##*:        :*##+    
-   +##:       :*## :##+   
-  :##.       *##*+  .##:  
-  ##+      .*#*:     +##  
- .##.    .:+##+::    .##. 
- .##.    :#######.   .##. 
-  ##+    .:+##+::    +##  
-  :##.     :##:     .##:  
-   +##:    :##:    :##+   
-    +##*:  :##:  :*##+    
-     .+###**##**###+.     
-        :+*####*+:        
-           .++.           " data-pieno="         ·░░░░░░·         
-      ░▒▒░·    ·░▒▒░      
-    ░▓░   ··░░··   ░▒░    
-   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   
-  ▒░  ▒▓▓▓▓▓▓▓░·  ▓▒  ░▒  
- ░▒  ▓▓▓▓▓▓▓▓·  ··▓▓▓  ▒░ 
- ▓  ░▓▓▓▓▓▓▓· ·▒▓▓▓▓▓░  ▓ 
-·▓  ▓▓▓▓▓▓▒░  ░▒▒▓▓▓▓▓  ▓·
-·▓  ▓▓▓▓▓░       ▒▓▓▓▓  ▓·
- ▓  ░▓▓▓▓▓▒░  ░▒▒▓▓▓▓░  ▓ 
- ░▒  ▓▓▓▓▓▓▒  ▒▓▓▓▓▓▓  ▒░ 
-  ▒░  ▒▓▓▓▓▒  ▒▓▓▓▓▒  ░▒  
-   ▒░  ·▒▓▓▒  ▒▓▓▒·  ░▒   
-    ░▒░   ··  ··   ░▒░    
-      ░▒▒░·    ·░▒▒░      
-         ·░░  ░░·         " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></span></div><div class="piede__social piede__social--destra" style="--bordo:0.7679"><a class="social social--instagram" href="https://www.instagram.com/fomes.eu/" target="_blank" rel="noopener" aria-label="Instagram (se abre en una pestaña nueva)" data-contorno="                          
-     :**##########**:     
-   :###*++++++++++*###:   
-  +##:            *####+  
-  ##:     .:++:. .##*:##  
- .##.   .*######*.   .##. 
- .##.  .##*.  .*##.  .##. 
- .##.  +#*      *#+  .##. 
- .##.  +#*      *#+  .##. 
- .##.  .##*.  .+##.  .##. 
- .##.   .*######*.   .##. 
-  ##:     .:++:.     :##  
-  +##:              :##+  
-   :###*++++++++++*###:   
-     :**##########**:     
-                          " data-pieno="     ·░░░░░░░░░░░░░░·     
-   ░▒▒·            ·▒▒░   
-  ▒▒   ·░░░░░░░░░░·   ▒▒  
- ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓·    ░▒ 
- ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓  ·▒  ▓·
-·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·
-·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·
-·▓  ▓▓▓░  ▓▓▓▓▓▓· ░▓▓▓  ▓·
-·▓  ▓▓▓░ ·▓▓▓▓▓▓· ░▓▓▓  ▓·
-·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·
-·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·
- ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓▓▓▓▒  ▓·
- ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒ 
-  ▒▒   ·░░░░░░░░░░·   ░▒  
-   ░▒▒·            ·░▒░   
-     ·░░░░░░░░░░░░░░·     " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></a><span class="social social--tiktok social--senza" aria-hidden="true" data-contorno="                          
-     :**##########**:     
-   :###*++++++++++*###:   
-  +##:       :::    :##+  
-  ##:        *##     :##  
- .##.        *###+:  .##. 
- .##.      . *#####. .##. 
- .##.   +### *#* .:  .##. 
- .##.  *##*+ *#*     .##. 
- .##. .##+   *#*     .##. 
- .##.  ##*..:##+     .##. 
-  ##:  .*#####+      :##  
-  +##:   .:::       :##+  
-   :###*++++++++++*###:   
-     :**##########**:     
-                          " data-pieno="     ·░░░░░░░░░░░░░░·     
-   ░▒▒·            ·▒▒░   
-  ▒▒   ·░░░░░░░░░░·   ▒▒  
- ▒░  ▒▓▓▓▓▓▓▓▒▒▒▓▓▓▓▒  ░▒ 
- ▓  ▒▓▓▓▓▓▓▓▓·  ▓▓▓▓▓▒  ▓ 
-·▓  ▓▓▓▓▓▓▓▓▓·   ░▒▓▓▓  ▓·
-·▓  ▓▓▓▓▓▓▓▓▓·     ▓▓▓  ▓·
-·▓  ▓▓▓▓░   ▓· ·▓▓▒▓▓▓  ▓·
-·▓  ▓▓▓·  ·░▓· ·▓▓▓▓▓▓  ▓·
-·▓  ▓▓▓  ░▓▓▓· ·▓▓▓▓▓▓  ▓·
-·▓  ▓▓▓   ▒▓▒  ░▓▓▓▓▓▓  ▓·
- ▓  ▒▓▓▓·     ░▓▓▓▓▓▓▒  ▓ 
- ▒░  ▒▓▓▓▓▒▒▒▓▓▓▓▓▓▓▒  ░▒ 
-  ▒▒   ·░░░░░░░░░░·   ▒▒  
-   ░▒▒·            ·▒▒░   
-     ·░░░░░░░░░░░░░░·     " style="--c:26;--r:16"><canvas class="social__forma" aria-hidden="true"></canvas></span></div>		</div>
-	</div>
-	<div class="piede__righe">
-					<span>FOMES S.R.L. · Via Borgo Santa Maria 38, 60038 San Paolo di Jesi (AN), Italy</span>
-					<span lang="it">Registro Imprese delle Marche, codice fiscale e numero di iscrizione 03050670425 · P.IVA 03050670425 · Capitale sociale € 1.050,00 i.v.</span>
-					<span>© 2026</span>
-						<a href="mailto:support@fomes.eu">Atención al cliente · reclamaciones → support@fomes.eu</a>
-									<a href="/manual/es/">Uso y mantenimiento →</a>
-			<a href="/open/es/">Cómo abrir →</a>
-						<a href="/product/es/">Info del producto →</a>
-				<a href="#top">Volver arriba ↑</a>
-	</div>
-</footer>
 
-<div class="drawer drawer--avviso" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Stay in contact">
-	<div class="drawer__veil" data-drawer-close></div>
-	<div class="drawer__panel" data-lenis-prevent>
-		<div class="drawer__head">
-			<span lang="en">STAY IN CONTACT</span>
-			<button type="button" data-drawer-close>[ CLOSE ]</button>
-		</div>
-										<form class="iscrizione" data-iscrizione data-azione="https://517de8f7.sibforms.com/serve/MUIFAGNL05mPDeb9tP8jdlpsllCLoD3ycvXPTVx-h0bomluBWXcUXovq0mL-6pVGuxqBcUCV-gmay9fByNgLuvKYpH9fM3LzT0jiEzt9UKQfvy2WBWA4P4FvwyELAnyJuLgU-BBpsjMOeCB8XPU_y8lFh_KpTOhWXPmJdmXGa9uHVELxqcMJxkJB84VKNLoe1y1_6cdffU3e0N1hSA==" novalidate>
-								<input type="text" name="email_address_check" value="" class="iscrizione__trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
-				<input type="hidden" name="locale" value="it">
-								<input type="hidden" name="PAESE" value="">
-				<p class="iscrizione__testo">Coming soon. Leave your email to follow TU.BOH and be the first to know when it is available.</p>
-				<label class="iscrizione__campo"><span>Email</span>
-					<input type="email" name="EMAIL" autocomplete="email" required inputmode="email" spellcheck="false"></label>
-				<p class="iscrizione__finitura" hidden>Finish: <span data-finitura></span></p>
-				<input type="hidden" name="FINITURA" value="">
-				<label class="iscrizione__consenso"><input type="checkbox" name="consenso" required>
-					<span>I agree to receive emails about TU.BOH. I can unsubscribe at any time.</span></label>
-												<p class="iscrizione__informativa"><a href="https://www.iubenda.com/privacy-policy/69963567" class="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy policy</a></p>
-				<button type="submit" class="iscrizione__invia" lang="en">[ STAY IN CONTACT ]</button>
-								<p class="iscrizione__manca" role="alert" hidden data-email="Please enter a valid email." data-consenso="Please tick the box to continue."></p>
-				<p class="iscrizione__errore" role="alert" hidden>Something went wrong. Please write to <a href="mailto:support@fomes.eu">support@fomes.eu</a></p>
-								<div class="iscrizione__fatto" role="status" aria-live="polite" hidden><p>Almost done: check your inbox and confirm your email.</p><p class="iscrizione__cartelle">Can&#039;t find it? Check your Updates or Spam folder.</p></div>
-				<p class="iscrizione__confermata" id="iscrizione-confermata" hidden>Email confirmed. We&#039;ll write to you about TU.BOH and when it is available.</p>
-			</form>
-			</div>
+<div id="ultima"><footer id="chiusa">
+	<button id="cima" type="button" aria-label="Volver arriba"></button>
+	<nav id="social" aria-label="Social"></nav>
+	<div id="dati" class="dati"><a href="mailto:support@fomes.eu">Atención al cliente · reclamaciones → support@fomes.eu</a><span lang="en">FOMES S.R.L. · Via Borgo Santa Maria 38, 60038 San Paolo di Jesi (AN), Italy</span><span lang="it">Registro Imprese delle Marche, codice fiscale e numero di iscrizione 03050670425 · P.IVA 03050670425 · Capitale sociale € 1.050,00 i.v. · © 2026</span>
 </div>
+</footer></div>
+<div id="testi"></div>
+<div id="frecce" aria-hidden="true"></div>
+<div id="velo" aria-hidden="true"></div>
+
+<div class="piede">
+	<div class="piede__riga"><nav class="indice" aria-label="Índice"></nav></div>
+	<nav class="pagine pagine--giu" aria-label="Páginas"><a href="/manual/es/">USO Y MANTENIMIENTO</a><a href="/open/es/">CÓMO ABRIR</a><a href="/product/es/" class="qui-sei" aria-current="page">INFO DEL PRODUCTO</a></nav>
+</div>
+<button id="scorri" type="button">[ DESLIZA <i>↓</i> ]</button>
 
 
-<script id="gsap-js" src="/wp-content/themes/fomes2/assets/vendor/gsap.min.js?ver=3.15.0"></script>
-<script id="gsap-st-js" src="/wp-content/themes/fomes2/assets/vendor/ScrollTrigger.min.js?ver=3.15.0"></script>
-<script id="lenis-js" src="/wp-content/themes/fomes2/assets/vendor/lenis.min.js?ver=1.3.26"></script>
-<script id="fomes2-js-extra">
-var FOMES2 = {"seq":{"01":{"base":"/wp-content/themes/fomes2/assets/seq/01/","n":145,"webp":true,"avif":true,"v":"0bdf0922e9"},"02":{"base":"/wp-content/themes/fomes2/assets/seq/02/","n":145,"webp":true,"avif":true,"v":"3eb80af8e3"},"03":{"base":"/wp-content/themes/fomes2/assets/seq/03/","n":217,"webp":true,"avif":true,"v":"2e0671ffdd"},"04":{"base":"/wp-content/themes/fomes2/assets/seq/04/","n":109,"webp":true,"avif":true,"v":"794bf6b63f"},"05":{"base":"/wp-content/themes/fomes2/assets/seq/05/","n":109,"webp":true,"avif":true,"v":"e478a1ee52"},"06":{"base":"/wp-content/themes/fomes2/assets/seq/06/","n":217,"webp":true,"avif":true,"v":"402f0d63d3"}},"seqTel":{"01":{"base":"/wp-content/themes/fomes2/assets/seq-tel/01/","n":145,"webp":true,"avif":true,"v":"fc8ae25f29"},"02":{"base":"/wp-content/themes/fomes2/assets/seq-tel/02/","n":145,"webp":true,"avif":true,"v":"9dd61c2692"},"03":{"base":"/wp-content/themes/fomes2/assets/seq-tel/03/","n":217,"webp":true,"avif":true,"v":"6c17f1c1b5"},"04":{"base":"/wp-content/themes/fomes2/assets/seq-tel/04/","n":109,"webp":true,"avif":true,"v":"a6af59f05f"},"05":{"base":"/wp-content/themes/fomes2/assets/seq-tel/05/","n":109,"webp":true,"avif":true,"v":"1bfe0f0875"},"06":{"base":"/wp-content/themes/fomes2/assets/seq-tel/06/","n":217,"webp":true,"avif":true,"v":"8429d6b5f2"}}};
-//# sourceURL=fomes2-js-extra
-</script>
-<script id="fomes2-js" src="/wp-content/themes/fomes2/assets/js/fomes2.js?ver=1798639765"></script>
+<script type="application/json" id="fomes-dati">{"pagina":"prodotto","lingua":"es","casa":"/wp-content/themes/fomes2/assets/vivo/dati/","v":"5aa59b4e","indirizzi":{"manuale":"/manual/es/"},"testi":{"etichetta":"Información del producto","nome":"TU.BOH — Estuche antiviento para cigarrillo","adulti":"Solo para adultos.","tipo":"Tipo FMS-TB-01 · GREY"},"contatto":{"testo":"Próximamente. Deja tu correo para seguir TU.BOH y saber enseguida cuándo estará disponible.","email":"Correo electrónico","consenso":"Acepto recibir correos sobre TU.BOH. Puedo darme de baja en cualquier momento.","privacy":"Política de privacidad","fatto":"Ya casi está: revisa tu bandeja de entrada y confirma tu correo.","errore":"Algo ha salido mal. Escribe a","manca_email":"Introduce un correo válido.","manca_consenso":"Marca la casilla para continuar.","cartelle":"¿No lo encuentras? Mira en las carpetas Notificaciones o Spam.","confermata":"Correo confirmado. Te escribiremos sobre TU.BOH y cuando esté disponible.","titolo":"STAY IN CONTACT","invia":"STAY IN CONTACT","chiudi":"CERRAR"},"modulo":"https://517de8f7.sibforms.com/serve/MUIFAGNL05mPDeb9tP8jdlpsllCLoD3ycvXPTVx-h0bomluBWXcUXovq0mL-6pVGuxqBcUCV-gmay9fByNgLuvKYpH9fM3LzT0jiEzt9UKQfvy2WBWA4P4FvwyELAnyJuLgU-BBpsjMOeCB8XPU_y8lFh_KpTOhWXPmJdmXGa9uHVELxqcMJxkJB84VKNLoe1y1_6cdffU3e0N1hSA==","informativa":"https://www.iubenda.com/privacy-policy/69963567","posta":"support@fomes.eu","social":{"disegni":{"instagram":{"contorno":["                          ","     :**##########**:     ","   :###*++++++++++*###:   ","  +##:            *####+  ","  ##:     .:++:. .##*:##  "," .##.   .*######*.   .##. "," .##.  .##*.  .*##.  .##. "," .##.  +#*      *#+  .##. "," .##.  +#*      *#+  .##. "," .##.  .##*.  .+##.  .##. "," .##.   .*######*.   .##. ","  ##:     .:++:.     :##  ","  +##:              :##+  ","   :###*++++++++++*###:   ","     :**##########**:     ","                          "],"pieno":["     ·░░░░░░░░░░░░░░·     ","   ░▒▒·            ·▒▒░   ","  ▒▒   ·░░░░░░░░░░·   ▒▒  "," ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓·    ░▒ "," ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓  ·▒  ▓·","·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·","·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·","·▓  ▓▓▓░  ▓▓▓▓▓▓· ░▓▓▓  ▓·","·▓  ▓▓▓░ ·▓▓▓▓▓▓· ░▓▓▓  ▓·","·▓  ▓▓▓▓  ·▓▓▓▓·  ▓▓▓▓  ▓·","·▓  ▓▓▓▓▓·      ·▓▓▓▓▓  ▓·"," ▓  ▒▓▓▓▓▓▓▒░░▒▓▓▓▓▓▓▒  ▓·"," ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒ ","  ▒▒   ·░░░░░░░░░░·   ░▒  ","   ░▒▒·            ·░▒░   ","     ·░░░░░░░░░░░░░░·     "]},"facebook":{"contorno":["                          ","        :+**##**+:        ","     .+###**++**###+.     ","    :##*:        :*##+    ","   +##:       :*## :##+   ","  :##.       *##*+  .##:  ","  ##+      .*#*:     +##  "," .##.    .:+##+::    .##. "," .##.    :#######.   .##. ","  ##+    .:+##+::    +##  ","  :##.     :##:     .##:  ","   +##:    :##:    :##+   ","    +##*:  :##:  :*##+    ","     .+###**##**###+.     ","        :+*####*+:        ","           .++.           "],"pieno":["         ·░░░░░░·         ","      ░▒▒░·    ·░▒▒░      ","    ░▓░   ··░░··   ░▒░    ","   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   ","  ▒░  ▒▓▓▓▓▓▓▓░·  ▓▒  ░▒  "," ░▒  ▓▓▓▓▓▓▓▓·  ··▓▓▓  ▒░ "," ▓  ░▓▓▓▓▓▓▓· ·▒▓▓▓▓▓░  ▓ ","·▓  ▓▓▓▓▓▓▒░  ░▒▒▓▓▓▓▓  ▓·","·▓  ▓▓▓▓▓░       ▒▓▓▓▓  ▓·"," ▓  ░▓▓▓▓▓▒░  ░▒▒▓▓▓▓░  ▓ "," ░▒  ▓▓▓▓▓▓▒  ▒▓▓▓▓▓▓  ▒░ ","  ▒░  ▒▓▓▓▓▒  ▒▓▓▓▓▒  ░▒  ","   ▒░  ·▒▓▓▒  ▒▓▓▒·  ░▒   ","    ░▒░   ··  ··   ░▒░    ","      ░▒▒░·    ·░▒▒░      ","         ·░░  ░░·         "]},"tiktok":{"contorno":["                          ","     :**##########**:     ","   :###*++++++++++*###:   ","  +##:       :::    :##+  ","  ##:        *##     :##  "," .##.        *###+:  .##. "," .##.      . *#####. .##. "," .##.   +### *#* .:  .##. "," .##.  *##*+ *#*     .##. "," .##. .##+   *#*     .##. "," .##.  ##*..:##+     .##. ","  ##:  .*#####+      :##  ","  +##:   .:::       :##+  ","   :###*++++++++++*###:   ","     :**##########**:     ","                          "],"pieno":["     ·░░░░░░░░░░░░░░·     ","   ░▒▒·            ·▒▒░   ","  ▒▒   ·░░░░░░░░░░·   ▒▒  "," ▒░  ▒▓▓▓▓▓▓▓▒▒▒▓▓▓▓▒  ░▒ "," ▓  ▒▓▓▓▓▓▓▓▓·  ▓▓▓▓▓▒  ▓ ","·▓  ▓▓▓▓▓▓▓▓▓·   ░▒▓▓▓  ▓·","·▓  ▓▓▓▓▓▓▓▓▓·     ▓▓▓  ▓·","·▓  ▓▓▓▓░   ▓· ·▓▓▒▓▓▓  ▓·","·▓  ▓▓▓·  ·░▓· ·▓▓▓▓▓▓  ▓·","·▓  ▓▓▓  ░▓▓▓· ·▓▓▓▓▓▓  ▓·","·▓  ▓▓▓   ▒▓▒  ░▓▓▓▓▓▓  ▓·"," ▓  ▒▓▓▓·     ░▓▓▓▓▓▓▒  ▓ "," ▒░  ▒▓▓▓▓▒▒▒▓▓▓▓▓▓▓▒  ░▒ ","  ▒▒   ·░░░░░░░░░░·   ▒▒  ","   ░▒▒·            ·▒▒░   ","     ·░░░░░░░░░░░░░░·     "]},"onlyfans":{"contorno":["                          ","        :+**##**+:        ","     .+###**++**###+.     ","    +##*:        :*##+    ","   +##:            :##+   ","  :##. :*###*:*####*.##:  ","  ##+ +###########*. +##  "," .##..###+.:#####*:  .##. "," .##..###+.:#####+   .##. ","  ##+ +#######*.     +##  ","  :##. :*###*:      .##:  ","   +##:            :##+   ","    +##*:        :*##+    ","     .+###**++**###+.     ","        :+**##**+:        ","                          "],"pieno":["         ·░░░░░░·         ","      ░▒▒░·    ·░▒▒░      ","    ░▒░   ··░░··   ░▒░    ","   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   ","  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  "," ░▒  ▓▓▒·   ·▒·     ▒  ▒░ "," ▓  ░▓░           ·▓▓░  ▓ ","·▓  ▓▓   ░▓▒     ·▒▓▓▓  ▓·","·▓  ▓▓   ░▓▒     ░▓▓▓▓  ▓·"," ▓  ░▓░       ·▓▓▓▓▓▓░  ▓ "," ░▒  ▓▓▒·   ·▒▓▓▓▓▓▓▓  ▒░ ","  ▒░  ▒▓▓▓▓▓▓▓▓▓▓▓▓▒  ░▒  ","   ▒░  ·▒▓▓▓▓▓▓▓▓▒·  ░▒   ","    ░▒░   ··░░··   ░▒░    ","      ░▒▒░·    ·░▒▒░      ","         ·░░░░░░·         "]}},"indirizzi":{"instagram":"https://www.instagram.com/fomes.eu/"},"scheda":"se abre en una pestaña nueva"}}</script>
+<script type="module" src="/wp-content/themes/fomes2/assets/vivo/js/pagine.js?ver=cee2c80c" onerror="document.documentElement.classList.add('senza')"></script>
+<script nomodule>document.documentElement.classList.add('senza')</script>
 </body>
 </html>
